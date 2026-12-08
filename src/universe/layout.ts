@@ -4,7 +4,18 @@
  * land on the same slot (the later one in alphabetical order then takes the next free slot).
  */
 
-export const ORBITS = [7.2, 10.4, 13.6] as const;
+export const ORBITS = [6.5, 9.5, 12.5] as const;
+
+/** Deliberate places for the page's worlds (orbit index, angle, elevation, size, look, ring), so none overlap on the overview. */
+const SLOTS: Record<string, { o: number; a: number; e: number; size: number; style: number; ring: boolean }> = {
+  hub: { o: 0, a: 0.35, e: 0.2, size: 1.2, style: 1, ring: false },
+  mobile: { o: 0, a: 3.45, e: -0.3, size: 1.05, style: 5, ring: false },
+  marketing: { o: 1, a: 1.75, e: 0.3, size: 1.35, style: 4, ring: false },
+  design: { o: 1, a: 4.1, e: -0.2, size: 1.3, style: 5, ring: false },
+  intake: { o: 1, a: 5.35, e: 0.4, size: 1.15, style: 0, ring: true },
+  academy: { o: 2, a: 2.5, e: 0.5, size: 1.1, style: 3, ring: false },
+  mediastudio: { o: 2, a: 5.95, e: -0.3, size: 1.2, style: 2, ring: true },
+};
 const PER_RING = 6;
 /** Life is private per person: it sits alone, far out, on its own orbit. */
 const LIFE = { orbit: 21, angle: -2.55, elevation: 2.6 } as const;
@@ -40,6 +51,12 @@ export function layoutWorlds(apps: readonly { slug: string }[]): Map<string, Wor
   const slots = ORBITS.length * PER_RING;
   const slugs = [...apps.map((a) => a.slug)].sort();
   for (const slug of slugs) {
+    const fixed = SLOTS[slug];
+    if (fixed) {
+      const orbit = ORBITS[fixed.o];
+      out.set(slug, { slug, orbit, angle: fixed.a, elevation: fixed.e, size: fixed.size, style: fixed.style, ring: fixed.ring, position: at(orbit, fixed.a, fixed.e), apart: false });
+      continue;
+    }
     const h = hashOf(slug);
     const style = (h >>> 5) % STYLES;
     const size = 1.05 + (((h >>> 9) % 5) / 4) * 0.5;

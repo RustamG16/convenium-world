@@ -148,8 +148,14 @@ export function Journey({ onMode, use3d }: { onMode: (m: "intro" | "map") => voi
     if (selected) lastFocus.current = selected;
     else if (lastFocus.current) {
       const id = lastFocus.current;
-      const t = setTimeout(() => rootRef.current?.querySelector<HTMLElement>(`[data-world="${id}"]`)?.focus({ preventScroll: true }), 160);
-      return () => clearTimeout(t);
+      let tries = 0;
+      // the label is hidden until the scene draws its next frame, so retry briefly
+      const t = setInterval(() => {
+        const el = rootRef.current?.querySelector<HTMLElement>(`[data-world="${id}"]`);
+        el?.focus({ preventScroll: true });
+        if ((el && document.activeElement === el) || ++tries > 25) clearInterval(t);
+      }, 60);
+      return () => clearInterval(t);
     }
   }, [selected]);
   useEffect(() => {

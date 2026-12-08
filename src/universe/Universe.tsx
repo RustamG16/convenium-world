@@ -19,7 +19,7 @@ export interface IntroState {
 }
 
 const BG = "#0F0C0C";
-const OVERVIEW_POS = new THREE.Vector3(0, 18, 25);
+const OVERVIEW_POS = new THREE.Vector3(0, 19, 27);
 const FAR_POS = new THREE.Vector3(0, 46, 70);
 const UP = new THREE.Vector3(0, 1, 0);
 const STATION_URL = asset("media/models/station.glb");
