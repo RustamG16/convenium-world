@@ -1,0 +1,30 @@
+:root {
+  /* brand */
+  --noir: #1b1717;
+  --ink: #241f1f;
+  --cotton: #edebdd;
+  --paper: #f5f3e8;
+  --hairline: #d6d2c2;
+  --cherry: #810100;
+  --cherry-bright: #d73b3e;
+  --muted: #b4aca4;
+  --gray: #6e6963;
+
+  /* type */
+  --font-display: "Archivo Variable", "Archivo", system-ui, sans-serif;
+  --font-editorial: "Newsreader Variable", "Newsreader", Georgia, serif;
+  --font-ui: "Inter Variable", "Inter", system-ui, sans-serif;
+
+  /* motion (mirrors src/motion/motion.ts) */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --t-enter: 0.62s;
+  --t-fast: 0.16s;
+
+  /* layout */
+  --gutter: clamp(20px, 5vw, 72px);
+  --maxw: 1240px;
+  --run: 400svh;
+}
+@media (max-width: 767px) {
+  :root { --run: 280svh; }
+}
