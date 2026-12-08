@@ -19,7 +19,7 @@ export interface IntroState {
 }
 
 const BG = "#0F0C0C";
-const OVERVIEW_POS = new THREE.Vector3(0, 19, 27);
+const OVERVIEW_POS = window.innerWidth / window.innerHeight > 1.5 ? new THREE.Vector3(0, 15, 21.5) : new THREE.Vector3(0, 19, 27);
 const FAR_POS = new THREE.Vector3(0, 46, 70);
 const UP = new THREE.Vector3(0, 1, 0);
 const STATION_URL = asset("media/models/station.glb");
@@ -343,10 +343,12 @@ function LabelProjector({ places, labels }: { places: Map<string, WorldPlace>; l
   useFrame(({ camera, size }) => {
     labels.current?.forEach((el, id) => {
       const place = places.get(id);
-      const pos = place ? [place.position[0], place.position[1] - place.size - 0.9, place.position[2]] : [0, -STATION_PLACE.size - 0.4, 0];
+      // worlds behind the centre carry their label above, so it never covers a world in front of them
+      const above = !!place && place.position[2] < -1;
+      const pos = place ? [place.position[0], place.position[1] + (above ? place.size + 0.9 : -place.size - 0.9), place.position[2]] : [0, -STATION_PLACE.size - 0.4, 0];
       v.set(pos[0], pos[1], pos[2]).project(camera);
       const behind = v.z > 1;
-      el.style.transform = `translate(${((v.x + 1) / 2) * size.width}px, ${((1 - v.y) / 2) * size.height}px) translate(-50%, 0)`;
+      el.style.transform = `translate(${((v.x + 1) / 2) * size.width}px, ${((1 - v.y) / 2) * size.height}px) translate(-50%, ${above ? "-100%" : "0"})`;
       el.style.visibility = behind || el.dataset.hidden === "1" ? "hidden" : "visible";
       el.style.zIndex = String(Math.round(20 + (1 - v.z) * 1000));
     });

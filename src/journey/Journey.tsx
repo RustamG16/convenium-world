@@ -29,6 +29,7 @@ export function Journey({ onMode, use3d }: { onMode: (m: "intro" | "map") => voi
   const frameWrap = useRef<HTMLDivElement>(null);
   const mapHost = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const scrimRef = useRef<HTMLDivElement>(null);
   const cueRef = useRef<HTMLParagraphElement>(null);
   const skipRef = useRef<HTMLButtonElement>(null);
   const intro = useRef<IntroState>({ k: use3d ? 0 : 1 });
@@ -54,16 +55,20 @@ export function Journey({ onMode, use3d }: { onMode: (m: "intro" | "map") => voi
     }
     scrub.setFrame(0);
     const root = rootRef.current!;
-    const showTitles = (p: number) =>
+    const showTitles = (p: number) => {
+      let strongest = 0;
       TITLES.forEach((c, i) => {
         const el = cardRefs.current[i];
         if (!el) return;
         const k = titleAt(p, c);
+        strongest = Math.max(strongest, k);
         el.style.opacity = k.toFixed(3);
         el.style.transform = k >= 1 || k <= 0 ? "" : `translate3d(0, ${((1 - k) * TITLE.rise).toFixed(1)}px, 0)`;
         const rule = el.querySelector<HTMLElement>("[data-rule]");
         if (rule) rule.style.transform = `scaleX(${(p < c ? k * k : k > 0 ? 1 : 0).toFixed(3)})`;
       });
+      if (scrimRef.current) scrimRef.current.style.opacity = strongest.toFixed(3);
+    };
 
     const st = ScrollTrigger.create({
       trigger: root,
@@ -188,6 +193,7 @@ export function Journey({ onMode, use3d }: { onMode: (m: "intro" | "map") => voi
 
         {!mapLive && (
           <>
+            <div ref={scrimRef} className="scrim" aria-hidden="true" style={reduced ? { opacity: 1 } : undefined} />
             {cards.map((c, i) => (
               <div key={c.title} ref={(el) => { cardRefs.current[i] = el; }} className="title-card" style={{ opacity: 0 }} aria-hidden="true">
                 <div className="title-block">

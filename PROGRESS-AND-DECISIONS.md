@@ -24,3 +24,9 @@ Append concise dated entries. Preserve earlier entries; correct them with a late
 - Decision: `src/content.ts` is the reviewed Writer file with media paths filled in (showreel, screenshots). Interface chrome (Open, Close, aria labels) lives in `src/ui.ts`.
 - Decision: worlds sit on fixed orbit slots (`src/universe/layout.ts`) so labels never overlap; mouse wheel is not captured by the 3D scene so the page keeps scrolling.
 - Open: traction block stays hidden until `traction.confirmed` is true; `contact.email` empty, so only the site link shows; Intake and Media Studio have no screenshot (emblem tile instead); `public/media` still carries unused files (film 720, clips, brand PNGs), dist is about 58 MB.
+
+## 2026-12-08 — Builder: polish and Suite C
+
+- Polish: dark scrim behind the title cards (strongest while a card shows); universe worlds re-slotted, labels of back-half worlds flip above, camera closer on wide screens (no overlaps at 1280 and 1920); connect diagram larger (min 420 px, bigger labels); unused media deleted (dist 58 MB to 39 MB), `workflows/media/data/assets.md` rewritten.
+- Presenter keys now step from where the previous press is heading, so a quick double press skips ahead.
+- Suite C written in `e2e/` (`npm run e2e`, desktop Chromium with software WebGL plus a 390x844 project): 14 tests pass.

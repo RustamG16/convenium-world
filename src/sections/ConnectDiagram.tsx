@@ -1,7 +1,7 @@
 import { useMedia, useReducedMotion } from "../hooks";
 
 type N = { id: string; label: string; line: string };
-const DESKTOP = { w: 760, h: 440, reg: [380, 220] as const, pos: { apps: [130, 80], computer: [130, 360], assistants: [630, 80], people: [630, 360] } as Record<string, readonly [number, number]>, box: [180, 52] as const };
+const DESKTOP = { w: 760, h: 520, reg: [380, 260] as const, pos: { apps: [125, 100], computer: [125, 420], assistants: [635, 100], people: [635, 420] } as Record<string, readonly [number, number]>, box: [210, 64] as const };
 const MOBILE = { w: 340, h: 500, reg: [170, 250] as const, pos: { apps: [90, 50], computer: [250, 50], assistants: [90, 450], people: [250, 450] } as Record<string, readonly [number, number]>, box: [150, 48] as const };
 
 /** The connection diagram, drawn in code: the registry at the centre, everything else wired to it. */

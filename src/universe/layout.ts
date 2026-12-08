@@ -8,9 +8,9 @@ export const ORBITS = [6.5, 9.5, 12.5] as const;
 
 /** Deliberate places for the page's worlds (orbit index, angle, elevation, size, look, ring), so none overlap on the overview. */
 const SLOTS: Record<string, { o: number; a: number; e: number; size: number; style: number; ring: boolean }> = {
-  hub: { o: 0, a: 0.35, e: 0.2, size: 1.2, style: 1, ring: false },
-  mobile: { o: 0, a: 3.45, e: -0.3, size: 1.05, style: 5, ring: false },
-  marketing: { o: 1, a: 1.75, e: 0.3, size: 1.35, style: 4, ring: false },
+  hub: { o: 1, a: 0.3, e: 0.2, size: 1.2, style: 1, ring: false },
+  mobile: { o: 0, a: 2.9, e: -0.3, size: 1.05, style: 5, ring: false },
+  marketing: { o: 0, a: 1.0, e: 0.3, size: 1.35, style: 4, ring: false },
   design: { o: 1, a: 4.1, e: -0.2, size: 1.3, style: 5, ring: false },
   intake: { o: 1, a: 5.35, e: 0.4, size: 1.15, style: 0, ring: true },
   academy: { o: 2, a: 2.5, e: 0.5, size: 1.1, style: 3, ring: false },
