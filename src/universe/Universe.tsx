@@ -9,6 +9,7 @@ import { OrbitControls, Sparkles, useGLTF } from "@react-three/drei";
 import { Bloom, EffectComposer, Vignette } from "@react-three/postprocessing";
 import * as THREE from "three";
 import type { World } from "../content";
+import { EmblemTile } from "../ui";
 import { asset } from "../hooks";
 import { atmosphereFragment, planetFragment, planetVertex } from "./shaders";
 import { layoutWorlds, ORBITS, type WorldPlace } from "./layout";
@@ -459,8 +460,11 @@ export default function Universe({ worlds, selected, onSelect, intro, interactiv
               onMouseEnter={() => setHovered(w.id)}
               onMouseLeave={() => setHovered(null)}
             >
-              <span className="wl-n">{w.name}</span>
-              <span className="state" data-state={w.state}>{w.state}</span>
+              <EmblemTile name={w.emblem} color={w.color} size={32} />
+              <span className="wl-text">
+                <span className="wl-n">{w.name}</span>
+                <span className="wl-s" data-state={w.state}>{w.state}</span>
+              </span>
             </button>
           </div>
         ))}

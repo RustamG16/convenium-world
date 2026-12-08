@@ -1,80 +1,86 @@
 import { useRef, useState } from "react";
+import { Check, ExternalLink } from "lucide-react";
 import { content, type AppBlock } from "../content";
 import { asset, useReducedMotion } from "../hooks";
-import { Block, Line, Media } from "../motion/Reveals";
-import { Emblem } from "./Emblem";
+import { Block, Media } from "../motion/Reveals";
+import { EmblemGlyph, EmblemTile, Eyebrow, LinkButton, Panel, SectionHead, StatusChip } from "../ui";
 import { LoopVideo, useInView } from "./LoopVideo";
 import { ConnectDiagram } from "./ConnectDiagram";
 
-const Head = ({ text, kicker }: { text: string; kicker?: string }) => (
-  <header className="sec-head">
-    {kicker && <p className="kicker">{kicker}</p>}
-    <h2 className="h-display">
-      <Line>{text}</Line>
-    </h2>
-  </header>
-);
+const Head = ({ text, line }: { text: string; line?: string }) => <SectionHead title={text} line={line} />;
 
 export function Idea() {
   const { idea } = content;
   const rows = [idea.problem, idea.answer, idea.audience];
   return (
-    <section id="idea" className="section sec-light" data-step>
-      <div className="wrap idea-grid">
+    <section id="idea" className="section" data-step>
+      <div className="wrap">
         <Head text={idea.headline} />
-        <ol className="idea-rows">
-          {rows.map((r, i) => (
-            <Block as="li" key={r.title} className="idea-row">
-              <span className="idea-n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
-              <h3>{r.title}</h3>
-              <p className={i === 1 ? "lede" : undefined}>{r.body}</p>
-            </Block>
+        <ul className="grid grid-3">
+          {rows.map((r) => (
+            <Panel as="li" key={r.title} className="card" data-reveal="block">
+              <h3 className="h3">{r.title}</h3>
+              <p className="body">{r.body}</p>
+            </Panel>
           ))}
-        </ol>
+        </ul>
       </div>
     </section>
   );
 }
 
-function AppRow({ app, index }: { app: AppBlock; index: number }) {
+function AppRow({ app }: { app: AppBlock }) {
   return (
-    <article id={`ecosystem-${app.id}`} className="app-block" data-flip={index % 2 === 1 || undefined} style={{ ["--c" as string]: app.color }} data-step>
+    <Panel as="article" id={`ecosystem-${app.id}`} className="app-row" data-reveal="block" style={{ ["--c" as string]: app.color }} data-step>
       <div className="app-copy">
         <div className="app-top">
-          <span className="app-emblem" aria-hidden="true"><Emblem name={app.emblem} /></span>
-          <p className="state" data-state={app.state}>{app.state}</p>
+          <EmblemTile name={app.emblem} color={app.color} />
+          <h3 className="h3 app-name">{app.name}</h3>
+          <StatusChip state={app.state} />
         </div>
-        <h3 className="app-name"><Line>{app.name}</Line></h3>
-        <Block as="p" className="app-head">{app.headline}</Block>
-        <Block as="p" className="app-body">{app.body}</Block>
-        <Block as="ul" className="app-facts">
-          {app.facts.map((f) => (<li key={f}>{f}</li>))}
-        </Block>
+        <p className="app-head">{app.headline}</p>
+        <p className="body">{app.body}</p>
+        <ul className="facts">
+          {app.facts.map((f) => (
+            <li key={f}>
+              <Check size={14} strokeWidth={2} aria-hidden="true" />
+              {f}
+            </li>
+          ))}
+        </ul>
         {app.href && (
-          <Block>
-            <a className="btn" href={app.href} target="_blank" rel="noopener noreferrer">
+          <div>
+            <LinkButton href={app.href} target="_blank" rel="noopener noreferrer">
               {app.href.replace(/^https?:\/\//, "").replace(/\/$/, "")}
-            </a>
-          </Block>
+              <ExternalLink size={14} strokeWidth={1.75} aria-hidden="true" />
+            </LinkButton>
+          </div>
         )}
       </div>
-      <Media className="app-shot">
-        {app.screenshot[0] ? <img src={asset(app.screenshot[0])} alt={`${app.name} screenshot`} loading="lazy" /> : <span className="app-shot-empty" aria-hidden="true"><Emblem name={app.emblem} /></span>}
-      </Media>
-    </article>
+      <div className="shot">
+        {app.screenshot[0] ? (
+          <img src={asset(app.screenshot[0])} alt={`${app.name} screenshot`} loading="lazy" />
+        ) : (
+          <span className="shot-empty">
+            <EmblemGlyph name={app.emblem} size={40} />
+          </span>
+        )}
+      </div>
+    </Panel>
   );
 }
 
 export function Ecosystem() {
   const e = content.ecosystem;
   return (
-    <section id="ecosystem" className="section sec-dark" data-step>
+    <section id="ecosystem" className="section" data-step>
       <div className="wrap">
-        <Head text={e.headline} />
-        <Block as="p" className="sec-line">{e.line}</Block>
-      </div>
-      <div className="apps">
-        {e.apps.map((a, i) => (<AppRow key={a.id} app={a} index={i} />))}
+        <Head text={e.headline} line={e.line} />
+        <div className="apps">
+          {e.apps.map((a) => (
+            <AppRow key={a.id} app={a} />
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -83,18 +89,25 @@ export function Ecosystem() {
 export function Connect() {
   const c = content.connect;
   return (
-    <section id="connect" className="section sec-light" data-step>
+    <section id="connect" className="section" data-step>
       <div className="wrap">
         <Head text={c.headline} />
-        <div className="connect-grid">
-          <Media className="diagram"><ConnectDiagram nodes={c.nodes} /></Media>
-          <div>
-            <ul className="node-list">
+        <div className="two">
+          <Media className="diagram">
+            <Panel>
+              <ConnectDiagram nodes={c.nodes} />
+            </Panel>
+          </Media>
+          <div className="stack">
+            <Panel as="ul" className="rows" data-reveal="block">
               {c.nodes.map((n) => (
-                <Block as="li" key={n.id}><strong>{n.label}</strong><span>{n.line}</span></Block>
+                <li key={n.id}>
+                  <strong>{n.label}</strong>
+                  <span>{n.line}</span>
+                </li>
               ))}
-            </ul>
-            <Block as="p" className="connect-p">{c.paragraph}</Block>
+            </Panel>
+            <Block as="p" className="body">{c.paragraph}</Block>
           </div>
         </div>
       </div>
@@ -105,23 +118,32 @@ export function Connect() {
 export function Agents() {
   const a = content.agents;
   return (
-    <section id="agents" className="section sec-dark" data-step>
-      <div className="wrap agents-grid">
-        <div>
-          <Head text={a.headline} />
-          <Block as="p" className="sec-line">{a.intro}</Block>
-          <Block as="p" className="agents-note">{a.note}</Block>
-        </div>
-        <div>
-          <Block className="captain">
-            <p className="captain-head"><span>{a.example.name}</span><span>{a.example.department}</span></p>
-            <ol>
-              {a.example.lines.map((l, i) => (<li key={l}><span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>{l}</li>))}
-            </ol>
-          </Block>
-          <ul className="rules">
-            {a.rules.map((r) => (<Block as="li" key={r}>{r}</Block>))}
-          </ul>
+    <section id="agents" className="section" data-step>
+      <div className="wrap">
+        <Head text={a.headline} line={a.intro} />
+        <div className="two two-even">
+          <Panel className="captain" data-reveal="block">
+            <div className="captain-head">
+              <Eyebrow>{a.example.department}</Eyebrow>
+              <h3 className="h3">{a.example.name}</h3>
+            </div>
+            <ul className="rows">
+              {a.example.lines.map((l) => (
+                <li key={l}>{l}</li>
+              ))}
+            </ul>
+          </Panel>
+          <div className="stack">
+            <Panel as="ul" className="rows rules" data-reveal="block">
+              {a.rules.map((r) => (
+                <li key={r}>
+                  <Check size={16} strokeWidth={2} aria-hidden="true" />
+                  {r}
+                </li>
+              ))}
+            </Panel>
+            <Block as="p" className="note">{a.note}</Block>
+          </div>
         </div>
       </div>
     </section>
@@ -142,10 +164,9 @@ export function Showreel() {
   const sysIn = useInView(sysRef, 0.3);
   const reduced = useReducedMotion();
   return (
-    <section id="showreel" className="section sec-dark" data-step>
+    <section id="showreel" className="section" data-step>
       <div className="wrap">
-        <Head text={s.headline} />
-        <Block as="p" className="sec-line">{s.line}</Block>
+        <Head text={s.headline} line={s.line} />
         <Media className="player">
           <video
             src={asset(main.src)}
@@ -158,11 +179,15 @@ export function Showreel() {
             data-on={on || undefined}
           />
         </Media>
-        <p className="cap"><strong>{main.title}</strong> {main.caption}</p>
+        <p className="cap">
+          <strong>{main.title}</strong> {main.caption}
+        </p>
         <div className="loops">
           <figure ref={teaserRef} className="loop-fig">
             <LoopVideo src={teaser.src} poster={teaser.poster} playing={teaserIn && !reduced} className="loop-wide" />
-            <figcaption><strong>{teaser.title}</strong> {teaser.caption}</figcaption>
+            <figcaption>
+              <strong>{teaser.title}</strong> {teaser.caption}
+            </figcaption>
           </figure>
           <figure className="loop-fig">
             <div ref={sysRef} className="loop-set">
@@ -170,7 +195,9 @@ export function Showreel() {
                 <LoopVideo key={k} src={`media/systems/${k}/film.mp4`} poster={`media/systems/${k}/poster.jpg`} playing={sysIn && !reduced} />
               ))}
             </div>
-            <figcaption><strong>{sys.title}</strong> {sys.caption}</figcaption>
+            <figcaption>
+              <strong>{sys.title}</strong> {sys.caption}
+            </figcaption>
           </figure>
         </div>
       </div>
@@ -182,36 +209,39 @@ export function Brand() {
   const b = content.brand;
   const fonts: Record<string, string> = { Archivo: "var(--font-display)", Newsreader: "var(--font-editorial)", Inter: "var(--font-ui)" };
   return (
-    <section id="brand" className="section sec-light" data-step>
+    <section id="brand" className="section" data-step>
       <div className="wrap">
-        <Head text={b.headline} />
-        <Block as="p" className="sec-line">{b.line}</Block>
+        <Head text={b.headline} line={b.line} />
         <div className="brand-grid">
           <Media className="brand-mark">
-            <img src={asset("media/brand/convenium-density-ramp-mark.svg")} alt="" />
-            <h3>{b.mark.title}</h3>
-            <p>{b.mark.body}</p>
+            <Panel>
+              <div className="mark-tile">
+                <img src={asset("media/brand/convenium-density-ramp-mark.svg")} alt="" />
+              </div>
+              <h3 className="h3">{b.mark.title}</h3>
+              <p className="body">{b.mark.body}</p>
+            </Panel>
           </Media>
-          <ul className="swatches">
+          <Panel as="ul" className="swatches" data-reveal="block">
             {b.colors.map((c) => (
-              <Block as="li" key={c.hex} className="swatch">
-                <span className="chip" style={{ background: c.hex }} aria-hidden="true" />
+              <li key={c.hex} className="swatch">
+                <span className="chip-swatch" style={{ background: c.hex }} aria-hidden="true" />
                 <strong>{c.name}</strong>
                 <code>{c.hex}</code>
                 <span>{c.use}</span>
-              </Block>
+              </li>
             ))}
-          </ul>
-          <ul className="type-list">
+          </Panel>
+          <Panel as="ul" className="rows type-list" data-reveal="block">
             {b.type.map((t) => (
-              <Block as="li" key={t.name}>
+              <li key={t.name}>
                 <span className="type-sample" style={{ fontFamily: fonts[t.name] }}>{t.name}</span>
                 <span>{t.use}</span>
-              </Block>
+              </li>
             ))}
-          </ul>
+          </Panel>
         </div>
-        <Block as="p" className="brand-art">{b.art}</Block>
+        <Block as="p" className="note">{b.art}</Block>
       </div>
     </section>
   );
@@ -220,14 +250,20 @@ export function Brand() {
 export function Academy() {
   const a = content.academy;
   return (
-    <section id="academy" className="section sec-dark academy" data-step>
-      <img className="academy-bg" src={asset("media/art/convenium-academy-1280.webp")} alt="" loading="lazy" />
+    <section id="academy" className="section" data-step>
       <div className="wrap">
-        <p className="state" data-state={a.state}>{a.state}</p>
-        <Head text={a.headline} />
-        <ol className="academy-lines">
-          {a.lines.map((l) => (<Block as="li" key={l}>{l}</Block>))}
-        </ol>
+        <Panel className="academy" data-reveal="block">
+          <img className="academy-bg" src={asset("media/art/convenium-academy-1280.webp")} alt="" loading="lazy" />
+          <div className="academy-body">
+            <StatusChip state={a.state} />
+            <h2 className="h2">{a.headline}</h2>
+            <ol className="academy-lines">
+              {a.lines.map((l) => (
+                <li key={l}>{l}</li>
+              ))}
+            </ol>
+          </div>
+        </Panel>
       </div>
     </section>
   );
@@ -237,19 +273,22 @@ export function Roadmap() {
   const r = content.roadmap;
   const cols = [r.now, r.next, r.later];
   return (
-    <section id="roadmap" className="section sec-light" data-step>
+    <section id="roadmap" className="section" data-step>
       <div className="wrap">
         <Head text={r.headline} />
-        <ol className="road">
+        <ol className="grid grid-3">
           {cols.map((c, i) => (
-            <Block as="li" key={c.title} className="road-col" >
-              <span className="road-dot" data-i={i} aria-hidden="true" />
-              <h3>{c.title}</h3>
-              <ul>{c.items.map((it) => (<li key={it}>{it}</li>))}</ul>
-            </Block>
+            <Panel as="li" key={c.title} className="card" data-reveal="block" data-now={i === 0 || undefined}>
+              <h3 className="h3">{c.title}</h3>
+              <ul className="rows">
+                {c.items.map((it) => (
+                  <li key={it}>{it}</li>
+                ))}
+              </ul>
+            </Panel>
           ))}
         </ol>
-        <Block as="p" className="road-note">{r.note}</Block>
+        <Block as="p" className="note">{r.note}</Block>
       </div>
     </section>
   );
@@ -259,11 +298,16 @@ export function Traction() {
   const t = content.traction;
   if (!t.confirmed) return null;
   return (
-    <section id="traction" className="section sec-dark" data-step>
+    <section id="traction" className="section" data-step>
       <div className="wrap">
         <Head text={t.headline} />
-        <ul className="traction">
-          {t.items.map((i) => (<Block as="li" key={i.label}><strong>{i.value}</strong><span>{i.label}</span></Block>))}
+        <ul className="grid grid-3">
+          {t.items.map((i) => (
+            <Panel as="li" key={i.label} className="card" data-reveal="block">
+              <strong className="stat">{i.value}</strong>
+              <span className="body">{i.label}</span>
+            </Panel>
+          ))}
         </ul>
         <p className="cap">{t.asOf}</p>
       </div>
@@ -274,19 +318,29 @@ export function Traction() {
 export function About() {
   const a = content.about;
   return (
-    <section id="about" className="section sec-light" data-step>
+    <section id="about" className="section" data-step>
       <div className="wrap about-grid">
         <Media className="portrait">
-          <img src={asset("media/people/rustam-portrait.webp")} alt={a.name} loading="lazy" />
+          <Panel>
+            <img src={asset("media/people/rustam-portrait.webp")} alt={a.name} loading="lazy" />
+          </Panel>
         </Media>
-        <div>
+        <div className="stack">
           <Head text={a.headline} />
-          <Block as="p" className="about-role"><strong>{a.name}</strong> {a.role}</Block>
-          {a.paragraphs.map((p) => (<Block as="p" key={p} className="about-p">{p}</Block>))}
-          <Block className="cofounder">
-            <img src={asset("media/people/marija-portrait.webp")} alt={a.cofounder.name} loading="lazy" />
-            <p><strong>{a.cofounder.name}</strong> {a.cofounder.role}<br />{a.cofounder.line}</p>
+          <Block as="p" className="about-role">
+            <strong>{a.name}</strong> {a.role}
           </Block>
+          {a.paragraphs.map((p) => (
+            <Block as="p" key={p} className="body">{p}</Block>
+          ))}
+          <Panel className="cofounder" data-reveal="block">
+            <img src={asset("media/people/marija-portrait.webp")} alt={a.cofounder.name} loading="lazy" />
+            <p>
+              <strong>{a.cofounder.name}</strong> {a.cofounder.role}
+              <br />
+              {a.cofounder.line}
+            </p>
+          </Panel>
         </div>
       </div>
     </section>
@@ -296,14 +350,18 @@ export function About() {
 export function Contact() {
   const c = content.contact;
   return (
-    <section id="contact" className="section sec-dark contact" data-step>
+    <section id="contact" className="section contact" data-step>
       <div className="wrap">
-        <Head text={c.headline} />
-        <Block as="p" className="sec-line">{c.line}</Block>
-        <Block className="contact-links">
-          {c.email && <a className="btn btn-solid" href={`mailto:${c.email}`}>{c.emailLabel}</a>}
-          <a className="btn" href={c.site} target="_blank" rel="noopener noreferrer">{c.siteLabel}</a>
-        </Block>
+        <Panel className="contact-panel" data-reveal="block">
+          <h2 className="h2">{c.headline}</h2>
+          <p className="sec-line">{c.line}</p>
+          <div className="contact-links">
+            {c.email && <LinkButton variant="primary" href={`mailto:${c.email}`}>{c.emailLabel}</LinkButton>}
+            <LinkButton variant={c.email ? "secondary" : "primary"} href={c.site} target="_blank" rel="noopener noreferrer">
+              {c.siteLabel}
+            </LinkButton>
+          </div>
+        </Panel>
       </div>
     </section>
   );

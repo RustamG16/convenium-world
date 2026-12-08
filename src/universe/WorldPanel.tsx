@@ -1,10 +1,12 @@
 import { useEffect, useRef } from "react";
+import { ExternalLink } from "lucide-react";
 import type { World } from "../content";
 import { asset } from "../hooks";
-import { ui } from "../ui";
+import { ui } from "../chrome";
 import { scrollToTarget } from "../motion/SmoothScroll";
-import { Emblem } from "../sections/Emblem";
+import { CloseButton, EmblemTile, LinkButton, StatusChip } from "../ui";
 
+/** Details panel over the scene: the ArkhEthos destination panel (docked right, 360px, blur) in the hub's glass surface. */
 export function WorldPanel({ world, onClose, variant }: { world: World; onClose: () => void; variant: "stage" | "sheet" }) {
   const ref = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -24,23 +26,20 @@ export function WorldPanel({ world, onClose, variant }: { world: World; onClose:
       style={{ ["--c" as string]: world.color }}
     >
       <div className="wp-head">
-        <span className="wp-emblem" aria-hidden="true">
-          <Emblem name={world.emblem} />
-        </span>
-        <div>
+        <EmblemTile name={world.emblem} color={world.color} size={40} />
+        <div className="wp-title">
           <h2 className="wp-name">{world.name}</h2>
-          <p className="state" data-state={world.state}>{world.state}</p>
+          <StatusChip state={world.state} />
         </div>
-        <button type="button" className="wp-close" onClick={onClose} aria-label={ui.close}>
-          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" /></svg>
-        </button>
+        <CloseButton onClick={onClose} label={ui.close} />
       </div>
       <p className="wp-line">{world.line}</p>
       {world.screenshot[0] && <img className="wp-shot" src={asset(world.screenshot[0])} alt="" loading="lazy" />}
       <p className="wp-text">{world.panel}</p>
       {href ? (
-        <a
-          className="btn btn-solid wp-open"
+        <LinkButton
+          variant="primary"
+          className="wp-open"
           href={href}
           {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
           onClick={
@@ -55,11 +54,10 @@ export function WorldPanel({ world, onClose, variant }: { world: World; onClose:
           }
         >
           {ui.open}
+          {external && <ExternalLink size={14} strokeWidth={1.75} aria-hidden="true" />}
           <span className="sr-only"> {world.name}: {world.action}</span>
-        </a>
-      ) : (
-        <p className="wp-soon">{world.state}</p>
-      )}
+        </LinkButton>
+      ) : null}
     </aside>
   );
 }

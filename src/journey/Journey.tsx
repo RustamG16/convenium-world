@@ -3,7 +3,7 @@ import { gsap, ScrollTrigger } from "../motion/gsap";
 import { scrollToTarget } from "../motion/SmoothScroll";
 import { content, type World } from "../content";
 import { hasWebGL, useMedia, useReducedMotion } from "../hooks";
-import { ui } from "../ui";
+import { ui } from "../chrome";
 import { FrameScrubber, FRAME_COUNT } from "./frames";
 import { WorldPanel } from "../universe/WorldPanel";
 import type { IntroState } from "../universe/Universe";
@@ -211,7 +211,7 @@ export function Journey({ onMode, use3d }: { onMode: (m: "intro" | "map") => voi
               </p>
             )}
             {!reduced && (
-              <button ref={skipRef} type="button" className="btn skip" onClick={skip}>
+              <button ref={skipRef} type="button" className="btn btn--ghost skip" onClick={skip}>
                 {content.journey.skip}
               </button>
             )}

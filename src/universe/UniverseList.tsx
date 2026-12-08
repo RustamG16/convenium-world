@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { content } from "../content";
-import { ui } from "../ui";
+import { ui } from "../chrome";
 import { WorldPanel } from "./WorldPanel";
-import { Emblem } from "../sections/Emblem";
+import { EmblemTile, StatusChip } from "../ui";
 
 /** The 2D fallback: the same worlds as a list (no WebGL, reduced motion, below 768 px). */
 export function UniverseList() {
@@ -27,9 +27,9 @@ export function UniverseList() {
         {content.worlds.map((w) => (
           <li key={w.id}>
             <button type="button" data-world={w.id} className="wl-item" style={{ ["--c" as string]: w.color }} onClick={() => setSel(w.id)}>
-              <span className="wl-emblem" aria-hidden="true"><Emblem name={w.emblem} /></span>
+              <EmblemTile name={w.emblem} color={w.color} />
               <span className="wl-name">{w.name}</span>
-              <span className="state" data-state={w.state}>{w.state}</span>
+              <StatusChip state={w.state} />
               <span className="wl-line">{w.line}</span>
             </button>
           </li>

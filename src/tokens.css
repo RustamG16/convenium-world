@@ -1,30 +1,73 @@
+/* Dark system. Names and values follow the Convenium hub (src/lib/brand/tokens.css, dark theme) and the
+   ArkhEthos numeric token contract. Components use the semantic variables, not raw brand hex. */
 :root {
+  color-scheme: dark;
+
   /* brand */
   --noir: #1b1717;
   --ink: #241f1f;
   --cotton: #edebdd;
   --paper: #f5f3e8;
-  --hairline: #d6d2c2;
   --cherry: #810100;
   --cherry-bright: #d73b3e;
   --muted: #b4aca4;
   --gray: #6e6963;
 
-  /* type */
+  /* semantic (hub dark) */
+  --bg: #1b1717;
+  --stage: #0f0c0c;
+  --text: var(--cotton);
+  --text-muted: var(--muted);
+  --text-faint: #aaa29a;
+  --hairline: rgba(237, 235, 221, 0.09);
+  --hairline-strong: rgba(237, 235, 221, 0.16);
+  --surface: rgba(237, 235, 221, 0.045);
+  --surface-hover: rgba(237, 235, 221, 0.075);
+  --surface-inset: rgba(0, 0, 0, 0.18);
+  --glass: rgba(29, 24, 23, 0.76);
+  --glass-strong: rgba(33, 27, 26, 0.9);
+  --glass-border: rgba(237, 235, 221, 0.11);
+  --glass-highlight: rgba(255, 250, 240, 0.07);
+  --shadow-popover: 0 24px 60px -12px rgba(0, 0, 0, 0.6);
+  --positive: #b9b47a;
+  --accent: var(--cherry-bright);
+  --accent-ink: #f28d8e;
+  --accent-soft: rgba(215, 59, 62, 0.16);
+  --cta-bg: var(--cherry);
+  --cta-bg-hover: #9a100f;
+  --cta-text: var(--paper);
+  --cta-border: rgba(215, 59, 62, 0.5);
+  --focus: rgba(237, 235, 221, 0.85);
+
+  /* type: Archivo for headings, Inter for everything else */
   --font-display: "Archivo Variable", "Archivo", system-ui, sans-serif;
-  --font-editorial: "Newsreader Variable", "Newsreader", Georgia, serif;
   --font-ui: "Inter Variable", "Inter", system-ui, sans-serif;
+  --font-editorial: "Newsreader Variable", "Newsreader", Georgia, serif; /* journey film only */
+  --fs-micro: 12px;
+  --fs-small: 14px;
+  --fs-body: 16px;
+  --fs-title: 20px;
+  --fs-h2: clamp(26px, 3.2vw, 36px);
+
+  /* spacing scale */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 40px; --s7: 64px; --s8: 96px;
+
+  /* radius (hub) */
+  --r-panel: 14px;
+  --r-control: 9px;
+  --r-pill: 999px;
 
   /* motion (mirrors src/motion/motion.ts) */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --t-enter: 0.62s;
   --t-fast: 0.16s;
+  --t-panel: 0.24s;
 
   /* layout */
   --gutter: clamp(20px, 5vw, 72px);
-  --maxw: 1240px;
+  --maxw: 1120px;
   --run: 400svh;
 }
 @media (max-width: 767px) {
-  :root { --run: 280svh; }
+  :root { --run: 280svh; --s8: 64px; --s7: 48px; }
 }
