@@ -1,0 +1,15 @@
+import { chromium } from "@playwright/test";
+const b = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
+const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
+p.on("console", (m) => m.type() === "error" && console.log("ERR", m.text()));
+await p.goto("http://localhost:5180/");
+await p.waitForTimeout(800);
+await p.getByRole("button", { name: /skip/i }).click();
+await p.waitForTimeout(8000);
+await p.getByRole("button", { name: "Expand" }).click();
+await p.waitForTimeout(9000);
+await p.screenshot({ path: process.argv[2] + "-a.png" });
+await p.locator('[data-world="marketing"]').click();
+await p.waitForTimeout(6000);
+await p.screenshot({ path: process.argv[2] + "-b.png" });
+await b.close();

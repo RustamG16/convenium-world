@@ -25,14 +25,14 @@ export function LoopVideo({ src, poster, playing, className = "" }: { src: strin
   );
 }
 
-export function useInView(ref: RefObject<HTMLElement | null>, threshold = 0.4) {
+export function useInView(ref: RefObject<HTMLElement | null>, threshold = 0.4, margin = "0px") {
   const [v, setV] = useState(false);
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const io = new IntersectionObserver(([e]) => setV(e.isIntersecting && e.intersectionRatio >= threshold), { threshold: [0, threshold, 1] });
+    const io = new IntersectionObserver(([e]) => setV(e.isIntersecting && (e.intersectionRatio >= threshold || threshold === 0)), { threshold: [0, threshold, 1], rootMargin: margin });
     io.observe(el);
     return () => io.disconnect();
-  }, [ref, threshold]);
+  }, [ref, threshold, margin]);
   return v;
 }

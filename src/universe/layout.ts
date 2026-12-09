@@ -1,38 +1,33 @@
 /**
- * Stable places for the worlds of the universe view. A world keeps its place for good: it comes from the app's slug
- * (the registry has no sort column to read), so adding or removing another app never moves it, except when two slugs
- * land on the same slot (the later one in alphabetical order then takes the next free slot).
+ * Stable docking places for the ships of the universe. The station stands in the middle; every app is a ship docked on
+ * one ring around it. A ship keeps its slot for good (known slugs are fixed, others take a free slot from their slug).
  */
 
-export const ORBITS = [6.5, 9.5, 12.5] as const;
+export const DOCK_RADIUS = 9.2;
+export const SLOT_COUNT = 8;
+/** The dock ring is stretched sideways so labels of neighbouring ships never meet on a wide screen. */
+export const RING_STRETCH: [number, number] = [1.5, 0.88];
+export const STATION_FIT = 6.4;
+export const SHIP_FIT = 3.1;
 
-/** Deliberate places for the page's worlds (orbit index, angle, elevation, size, look, ring), so none overlap on the overview. */
-const SLOTS: Record<string, { o: number; a: number; e: number; size: number; style: number; ring: boolean }> = {
-  hub: { o: 1, a: 0.3, e: 0.2, size: 1.2, style: 1, ring: false },
-  mobile: { o: 0, a: 2.9, e: -0.3, size: 1.05, style: 5, ring: false },
-  marketing: { o: 0, a: 1.0, e: 0.3, size: 1.35, style: 4, ring: false },
-  design: { o: 1, a: 4.1, e: -0.2, size: 1.3, style: 5, ring: false },
-  intake: { o: 1, a: 5.35, e: 0.4, size: 1.15, style: 0, ring: true },
-  academy: { o: 2, a: 2.5, e: 0.5, size: 1.1, style: 3, ring: false },
-  mediastudio: { o: 2, a: 5.95, e: -0.3, size: 1.2, style: 2, ring: true },
+/** Fixed slots (0..7, clockwise seen from above, starting at the front-left) so labels never meet. */
+const SLOTS: Record<string, number> = {
+  hub: 1,
+  design: 2,
+  marketing: 3,
+  intake: 5,
+  mediastudio: 6,
+  mobile: 7,
+  academy: 0,
 };
-const PER_RING = 6;
-/** Life is private per person: it sits alone, far out, on its own orbit. */
-const LIFE = { orbit: 21, angle: -2.55, elevation: 2.6 } as const;
-/** Planet looks in the ported planet shader (0 lattice, 1 banded, 2 swirl, 3 stripes, 4 molten, 5 continents). */
-const STYLES = 6;
 
-export interface WorldPlace {
+export interface ShipPlace {
   slug: string;
-  orbit: number;
-  angle: number;
-  elevation: number;
-  size: number;
-  style: number;
-  ring: boolean;
   /** x, y, z in world units. */
   position: [number, number, number];
-  apart: boolean;
+  /** Angle around the station, radians. */
+  angle: number;
+  size: number;
 }
 
 export function hashOf(text: string): number {
@@ -41,39 +36,25 @@ export function hashOf(text: string): number {
   return h >>> 0;
 }
 
-function at(orbit: number, angle: number, elevation: number): [number, number, number] {
-  return [Math.cos(angle) * orbit, elevation, Math.sin(angle) * orbit];
-}
-
-export function layoutWorlds(apps: readonly { slug: string }[]): Map<string, WorldPlace> {
-  const out = new Map<string, WorldPlace>();
-  const taken = new Set<number>();
-  const slots = ORBITS.length * PER_RING;
-  const slugs = [...apps.map((a) => a.slug)].sort();
-  for (const slug of slugs) {
+export function layoutShips(apps: readonly { slug: string }[]): Map<string, ShipPlace> {
+  const out = new Map<string, ShipPlace>();
+  const taken = new Set<number>(Object.values(SLOTS));
+  const place = (slug: string, slot: number) => {
+    const angle = (slot / SLOT_COUNT) * Math.PI * 2 + Math.PI / SLOT_COUNT + 0.4;
+    // alternate the height a little so neighbours never line up on screen
+    const y = slot % 2 === 0 ? 0.7 : -0.5;
+    out.set(slug, { slug, angle, size: SHIP_FIT, position: [Math.cos(angle) * DOCK_RADIUS * RING_STRETCH[0], y, Math.sin(angle) * DOCK_RADIUS * RING_STRETCH[1]] });
+  };
+  for (const slug of [...apps.map((a) => a.slug)].sort()) {
     const fixed = SLOTS[slug];
-    if (fixed) {
-      const orbit = ORBITS[fixed.o];
-      out.set(slug, { slug, orbit, angle: fixed.a, elevation: fixed.e, size: fixed.size, style: fixed.style, ring: fixed.ring, position: at(orbit, fixed.a, fixed.e), apart: false });
+    if (fixed !== undefined) {
+      place(slug, fixed);
       continue;
     }
-    const h = hashOf(slug);
-    const style = (h >>> 5) % STYLES;
-    const size = 1.05 + (((h >>> 9) % 5) / 4) * 0.5;
-    if (slug === 'life') {
-      out.set(slug, { slug, ...LIFE, size: 1.2, style: 5, ring: false, position: at(LIFE.orbit, LIFE.angle, LIFE.elevation), apart: true });
-      continue;
-    }
-    let slot = h % slots;
-    for (let i = 0; i < slots && taken.has(slot); i++) slot = (slot + 1) % slots;
+    let slot = hashOf(slug) % SLOT_COUNT;
+    for (let i = 0; i < SLOT_COUNT && taken.has(slot); i++) slot = (slot + 1) % SLOT_COUNT;
     taken.add(slot);
-    const ringIx = slot % ORBITS.length;
-    const index = Math.floor(slot / ORBITS.length);
-    // Each orbit is turned a little so neighbours on different orbits never line up.
-    const angle = (index / PER_RING) * Math.PI * 2 + ringIx * 0.52 + 0.3;
-    const elevation = (((h >>> 13) % 9) - 4) * 0.28;
-    const orbit = ORBITS[ringIx] ?? ORBITS[0];
-    out.set(slug, { slug, orbit, angle, elevation, size, style, ring: (h >>> 17) % 3 === 0, position: at(orbit, angle, elevation), apart: false });
+    place(slug, slot);
   }
   return out;
 }
