@@ -1,16 +1,15 @@
-import { Aperture, Compass, Funnel, GraduationCap, Megaphone, RadioTower, Smartphone, Sprout, ChartNoAxesColumn, type LucideIcon } from "lucide-react";
+import { Aperture, GraduationCap, Inbox, LayoutTemplate, Megaphone, PenTool, RadioTower, ScanLine, Sprout, type LucideIcon } from "lucide-react";
 
-/** Same icon set and mapping as the hub (convenium-hub src/app/system/appUi.tsx); phone, cap and mark are the extra world emblems. */
 const ICONS: Record<string, LucideIcon> = {
   megaphone: Megaphone,
-  compass: Compass,
-  funnel: Funnel,
   aperture: Aperture,
-  sprout: Sprout,
   station: RadioTower,
-  phone: Smartphone,
+  sprout: Sprout,
   cap: GraduationCap,
-  mark: ChartNoAxesColumn,
+  design: PenTool,
+  designB: LayoutTemplate,
+  intake: Inbox,
+  intakeB: ScanLine,
 };
 
 /** Dark foreground on light tile colours, white on dark ones (hub onColor). */
@@ -21,17 +20,12 @@ function onColor(hex: string): string {
   return l > 0.35 ? "#1a1612" : "#ffffff";
 }
 
-/** Emblem tile: the app's registry colour as the fill, a lucide icon on it. */
-export function EmblemTile({ name, color, size = 40 }: { name: string; color: string; size?: 32 | 40 | 48 }) {
-  const Icon = ICONS[name] ?? ChartNoAxesColumn;
+/** Emblem tile: the app colour as the fill, a lucide line icon at half size. */
+export function EmblemTile({ name, color, size = 40 }: { name: string; color: string; size?: 40 | 56 }) {
+  const Icon = ICONS[name] ?? Sprout;
   return (
     <span className="emblem-tile" style={{ background: color, color: onColor(color), width: size, height: size }} aria-hidden="true">
-      <Icon size={Math.round(size / 2)} strokeWidth={1.75} />
+      <Icon size={size / 2} strokeWidth={1.75} />
     </span>
   );
-}
-
-export function EmblemGlyph({ name, size = 48 }: { name: string; size?: number }) {
-  const Icon = ICONS[name] ?? ChartNoAxesColumn;
-  return <Icon size={size} strokeWidth={1.5} aria-hidden="true" />;
 }

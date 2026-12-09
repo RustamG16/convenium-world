@@ -1,73 +1,56 @@
-/* Dark system. Names and values follow the Convenium hub (src/lib/brand/tokens.css, dark theme) and the
-   ArkhEthos numeric token contract. Components use the semantic variables, not raw brand hex. */
+/* Dark system. Values follow the production Convenium hub (src/lib/brand/tokens.css, dark theme). */
 :root {
   color-scheme: dark;
 
-  /* brand */
-  --noir: #1b1717;
-  --ink: #241f1f;
-  --cotton: #edebdd;
-  --paper: #f5f3e8;
-  --cherry: #810100;
-  --cherry-bright: #d73b3e;
-  --muted: #b4aca4;
-  --gray: #6e6963;
-
-  /* semantic (hub dark) */
-  --bg: #1b1717;
-  --stage: #0f0c0c;
-  --text: var(--cotton);
-  --text-muted: var(--muted);
-  --text-faint: #aaa29a;
-  --hairline: rgba(237, 235, 221, 0.09);
-  --hairline-strong: rgba(237, 235, 221, 0.16);
-  --surface: rgba(237, 235, 221, 0.045);
-  --surface-hover: rgba(237, 235, 221, 0.075);
-  --surface-inset: rgba(0, 0, 0, 0.18);
+  --bg: #120d0c;
   --glass: rgba(29, 24, 23, 0.76);
-  --glass-strong: rgba(33, 27, 26, 0.9);
+  --glass-strong: rgba(33, 27, 26, 0.86);
   --glass-border: rgba(237, 235, 221, 0.11);
   --glass-highlight: rgba(255, 250, 240, 0.07);
-  --shadow-popover: 0 24px 60px -12px rgba(0, 0, 0, 0.6);
+  --solid: #221c1b;
+  --solid-strong: #2a2322;
+  --surface: rgba(237, 235, 221, 0.045);
+  --surface-hover: rgba(237, 235, 221, 0.075);
+  --surface-active: rgba(237, 235, 221, 0.11);
+  --surface-inset: rgba(0, 0, 0, 0.18);
+  --hairline: rgba(237, 235, 221, 0.09);
+  --hairline-strong: rgba(237, 235, 221, 0.16);
+  --text: #edebdd;
+  --text-muted: #b4aca4;
+  --text-faint: #aaa29a;
   --positive: #b9b47a;
-  --accent: var(--cherry-bright);
+  --accent: #d73b3e;
   --accent-ink: #f28d8e;
   --accent-soft: rgba(215, 59, 62, 0.16);
-  --cta-bg: var(--cherry);
+  --cta-bg: #810100;
   --cta-bg-hover: #9a100f;
-  --cta-text: var(--paper);
+  --cta-text: #f5f3e8;
   --cta-border: rgba(215, 59, 62, 0.5);
   --focus: rgba(237, 235, 221, 0.85);
 
-  /* type: Archivo for headings, Inter for everything else */
-  --font-display: "Archivo Variable", "Archivo", system-ui, sans-serif;
-  --font-ui: "Inter Variable", "Inter", system-ui, sans-serif;
-  --font-editorial: "Newsreader Variable", "Newsreader", Georgia, serif; /* journey film only */
-  --fs-micro: 12px;
-  --fs-small: 14px;
-  --fs-body: 16px;
-  --fs-title: 20px;
-  --fs-h2: clamp(26px, 3.2vw, 36px);
-
-  /* spacing scale */
-  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 40px; --s7: 64px; --s8: 96px;
-
-  /* radius (hub) */
+  --r-window: 20px;
   --r-panel: 14px;
   --r-control: 9px;
   --r-pill: 999px;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --blur-window: 30px;
+  --sat: 1.35;
+  --shadow-window: 0 30px 80px -20px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(0, 0, 0, 0.35);
+  --shadow-popover: 0 24px 60px -12px rgba(0, 0, 0, 0.6);
 
-  /* motion (mirrors src/motion/motion.ts) */
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --t-enter: 0.62s;
-  --t-fast: 0.16s;
-  --t-panel: 0.24s;
+  --wp-sky-top: #0d0909;
+  --wp-sky-mid: #2b1411;
+  --wp-horizon: #93401f;
+  --wp-haze: rgba(214, 112, 64, 0.32);
 
-  /* layout */
-  --gutter: clamp(20px, 5vw, 72px);
-  --maxw: 1120px;
-  --run: 400svh;
-}
-@media (max-width: 767px) {
-  :root { --run: 280svh; --s8: 64px; --s7: 48px; }
+  --font-display: "Archivo Variable", "Archivo", system-ui, sans-serif;
+  --font-ui: "Inter Variable", "Inter", system-ui, sans-serif;
+  --fs-micro: 12px;
+  --fs-small: 14px;
+  --fs-body: 16px;
+
+  --maxw: 1160px;
+  --gutter: clamp(20px, 5vw, 56px);
+  --header-h: 56px;
 }

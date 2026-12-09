@@ -1,56 +1,50 @@
-import { useCallback, useEffect, useState } from "react";
+import { content } from "./content";
 import { SmoothScroll } from "./motion/SmoothScroll";
 import { Reveals } from "./motion/Reveals";
-import { Journey } from "./journey/Journey";
-import { UniverseWindow } from "./universe/UniverseWindow";
-import { hasWebGL, useMedia, useReducedMotion } from "./hooks";
-import { usePresenter } from "./presenter";
-import { About, Academy, Agents, Brand, Connect, Contact, Ecosystem, Roadmap, Showreel, Traction } from "./sections/Sections";
-import { SectionIndex } from "./sections/SectionIndex";
-import { Ask, BusinessModel, Company, Faq, GoToMarket, HowItWorks, Market, Problem, Risks, Summary, WhyUs } from "./sections/Pitch";
+import { LinkButton, extProps } from "./ui";
+import { Hero } from "./sections/Hero";
+import { Systems } from "./sections/Systems";
+import { Packages } from "./sections/Packages";
+import { Examples } from "./sections/Examples";
+import { Ecosystem } from "./sections/Ecosystem";
+import { AiContent } from "./sections/AiContent";
+import { HowItWorks } from "./sections/HowItWorks";
+import { UniverseWindow } from "./sections/UniverseWindow";
+import { Why } from "./sections/Why";
+import { Founders } from "./sections/Founders";
+import { Emblems } from "./sections/Emblems";
+
+const Wordmark = () => <a href="#top" className="wordmark">{content.footer.wordmark}<i>.</i></a>;
 
 export default function App() {
-  const reduced = useReducedMotion();
-  const narrow = useMedia("(max-width: 767px)");
-  const use3d = hasWebGL() && !reduced && !narrow;
-  const [mode, setMode] = useState<"intro" | "map">("intro");
-  const onMode = useCallback((m: "intro" | "map") => setMode(m), []);
-
-  useEffect(() => {
-    document.documentElement.dataset.mode = mode;
-  }, [mode]);
-
-  usePresenter();
-
+  if (new URLSearchParams(location.search).has("emblems")) return <><div className="page-bg" /><Emblems /></>;
+  const n = content.nav;
   return (
     <SmoothScroll>
+      <div className="page-bg" aria-hidden="true" />
+      <header className="topbar glass">
+        <div className="topbar-in">
+          <Wordmark />
+          <nav className="topnav" aria-label="Sections">
+            {n.links.map((l) => <a key={l.href} href={l.href}>{l.label}</a>)}
+            <LinkButton variant="primary" small href={n.cta.href} {...extProps(n.cta.href)}>{n.cta.label}</LinkButton>
+          </nav>
+        </div>
+      </header>
       <main id="main">
-        <Journey onMode={onMode} />
-        <Summary />
-        <UniverseWindow use3d={use3d} />
-        <Problem />
-        <Market />
-        <HowItWorks />
+        <Hero />
+        <Systems />
+        <Packages />
+        <Examples />
         <Ecosystem />
-        <Connect />
-        <Agents />
-        <BusinessModel />
-        <GoToMarket />
-        <WhyUs />
-        <Showreel />
-        <Brand />
-        <Academy />
-        <Roadmap />
-        <Risks />
-        <Company />
-        <Traction />
-        <About />
-        <Ask />
-        <Faq />
-        <Contact />
+        <AiContent />
+        <HowItWorks />
+        <UniverseWindow />
+        <Why />
+        <Founders />
       </main>
+      <footer className="footer"><Wordmark /><span>{content.footer.text}</span></footer>
       <Reveals />
-      <SectionIndex />
     </SmoothScroll>
   );
 }
