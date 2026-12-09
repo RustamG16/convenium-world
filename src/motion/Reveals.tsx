@@ -47,8 +47,17 @@ export function Reveals() {
         };
         document.addEventListener("focusin", onFocus, true);
         const raf = requestAnimationFrame(() => ScrollTrigger.refresh());
+        /* Images and lazy chunks change the page height after the triggers are measured: re-measure, debounced. */
+        let tm = 0;
+        const ro = new ResizeObserver(() => {
+          window.clearTimeout(tm);
+          tm = window.setTimeout(() => ScrollTrigger.refresh(), 150);
+        });
+        ro.observe(document.body);
         return () => {
           cancelAnimationFrame(raf);
+          window.clearTimeout(tm);
+          ro.disconnect();
           document.removeEventListener("focusin", onFocus, true);
           tweens.forEach((tw) => {
             tw?.scrollTrigger?.kill();

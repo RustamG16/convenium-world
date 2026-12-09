@@ -144,7 +144,7 @@ a.app-card:active { transform: scale(0.985); }
 .pkg-art { position: relative; }
 .pkg-glow { position: absolute; inset: -8% -6%; border-radius: 50%; background: radial-gradient(closest-side, rgba(215, 59, 62, 0.42), rgba(215, 59, 62, 0.1) 60%, transparent 100%); pointer-events: none; }
 .pkg-float { position: relative; animation: float 6s ease-in-out infinite; }
-.pkg-img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-window); border: 1px solid var(--glass-border); box-shadow: var(--shadow-window); }
+.pkg-img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-window); border: 1px solid var(--glass-border); box-shadow: var(--shadow-window); }
 @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 .pkg-flow { display: grid; gap: 24px; }
 .pkg-name { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 800; font-size: 22px; }

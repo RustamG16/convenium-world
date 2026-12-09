@@ -39,7 +39,7 @@ function brand(src: Material): Material {
     console.info("[ship] material", src.name, (src as MeshStandardMaterial).color?.getHexString(), "map:", !!(src as MeshStandardMaterial).map);
   }
   m.color.set("#ffffff");
-  m.roughness = 0.55;
+  m.roughness = 0.42;
   m.metalness = 0.35;
   m.onBeforeCompile = (sh) => {
     sh.fragmentShader = sh.fragmentShader
@@ -56,10 +56,10 @@ function brand(src: Material): Material {
         float cvCotton = smoothstep(0.35, 0.7, cvLum) * (1.0 - cvCherry);
         vec3 cvCol = mix(${glsl(NOIR)}, ${glsl(INK)}, smoothstep(0.0, 0.3, cvLum));
         cvCol = mix(cvCol, ${glsl(COTTON)}, cvCotton);
-        cvCol = mix(cvCol, ${glsl(CHERRY)}, cvCherry);
+        cvCol = mix(cvCol, mix(${glsl(INK)}, ${glsl(CHERRY)}, 0.10) * 1.25, cvCherry);
         diffuseColor.rgb = cvCol;`,
       )
-      .replace("#include <emissivemap_fragment>", `#include <emissivemap_fragment>\n        totalEmissiveRadiance += ${glsl(CHERRY)} * cvCherry * 0.55;`);
+      .replace("#include <emissivemap_fragment>", `#include <emissivemap_fragment>\n        totalEmissiveRadiance += ${glsl(CHERRY)} * cvCherry * 0.05;`);
   };
   m.customProgramCacheKey = () => "convenium-ship";
   return m;
@@ -147,7 +147,7 @@ function HeroShip({ reduced }: { reduced: boolean }) {
   const viewport = useThree((s) => s.viewport);
   const place = () => {
     if (!g.current) return;
-    g.current.position.set(viewport.width * 0.2, -0.05 + Math.sin(t.current * 0.9) * 0.07, 0);
+    g.current.position.set(viewport.width * 0.25, 0.1 + Math.sin(t.current * 0.9) * 0.07, 0);
     g.current.rotation.set(0.3, (longX ? -0.55 : Math.PI / 2 - 0.55), Math.sin(t.current * 0.7) * 0.06);
   };
   useEffect(place);
@@ -158,7 +158,7 @@ function HeroShip({ reduced }: { reduced: boolean }) {
   });
   return (
     <group ref={g}>
-      <ShipPrim ship={ship} size={3.0} />
+      <ShipPrim ship={ship} size={2.5} />
     </group>
   );
 }
