@@ -1,6 +1,7 @@
 import { content } from "./content";
 import { SmoothScroll } from "./motion/SmoothScroll";
 import { Reveals } from "./motion/Reveals";
+import { HeroMotion } from "./motion/HeroMotion";
 import { LinkButton, extProps } from "./ui";
 import { Hero } from "./sections/Hero";
 import { Systems } from "./sections/Systems";
@@ -44,6 +45,7 @@ export default function App() {
         <Founders />
       </main>
       <footer className="footer"><Wordmark /><span>{content.footer.text}</span></footer>
+      <HeroMotion />
       <Reveals />
     </SmoothScroll>
   );

@@ -5,6 +5,13 @@ import { MOTION, MQ } from "./motion";
 
 type Kind = "line" | "block" | "media";
 
+/** Position among the reveal targets of the same grid or list, so a row of cards staggers. */
+function siblingIndex(t: HTMLElement): number {
+  const group = t.closest("li")?.parentElement ?? t.parentElement;
+  if (!group || group.tagName === "SECTION") return 0;
+  return Array.from(group.querySelectorAll<HTMLElement>("[data-reveal]")).indexOf(t);
+}
+
 /** Anything with data-reveal="line|block|media" gets an entrance. Opacity and transform only, never visibility. */
 export function Reveals() {
   useGSAP(
@@ -22,6 +29,7 @@ export function Reveals() {
             opacity: 1,
             y: 0,
             yPercent: 0,
+            delay: Math.min(siblingIndex(t), 5) * MOTION.stagger,
             duration: kind === "media" ? mediaDur : dur,
             ease: MOTION.ease,
             immediateRender: false,

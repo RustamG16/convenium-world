@@ -40,3 +40,11 @@ Append concise dated entries. Preserve earlier entries; correct them with a late
 - Added: sticky section index (dots on the right, hidden on phones), ecosystem "More" disclosure per app, FAQ as button plus region, risks as risk and answer rows, steps as numbered rows. Fixed: ecosystem screenshots align to the top of their row; ships no longer crowd on the left when a panel is open.
 - Tools: `workflows/build/tools/shots.mjs` takes the presentation screenshots into `workflows/build/data/presentation-shots/`.
 - Open: only one ship model exists (`ship-a.glb`); all ships share it and differ by colour.
+
+## 9 Dec 2026: landing page v2 (branch `landing-v2`)
+
+- Decision: v2 replaces v1. Removed the scroll film, the private 3D universe, the long presentation sections, `public/media/film/`, `src/journey`, `src/universe`, `src/sections` (old), `presenter.ts` and the old content. The page is ten short sections, all text in `src/content.ts`, styled with the production hub tokens (glass, panel, chips, buttons).
+- Open: emblem options for Design (pen tool / layout) and Intake (inbox / scan) are shown at `?emblems`; the owner chooses. Design currently uses the pen tool.
+- Tests: the v1 e2e specs were deleted at the owner's request; the owner tests manually. The Playwright config is kept.
+- Captures: `workflows/build/landing-v2/capture.mjs` writes the example screenshots to `public/media/screens/`.
+- 3D: hero scene (station, three ships on orbits, sparkles) in `src/three/HeroScene.tsx`, lazy-loaded; the still image is the fallback without WebGL and under load errors. Three.js is only in the lazy chunk. Not yet checked in a real GPU browser.
