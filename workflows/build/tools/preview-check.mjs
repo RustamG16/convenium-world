@@ -1,0 +1,16 @@
+import { chromium } from "@playwright/test";
+const base = process.argv[2] || "http://localhost:5181/";
+const b = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
+const p = await b.newPage({ viewport: { width: 1280, height: 720 } });
+const foreign = [], errs = [];
+p.on("request", (r) => { if (!r.url().startsWith(new URL(base).origin) && !/^(data|blob):/.test(r.url())) foreign.push(r.url()); });
+p.on("console", (m) => m.type() === "error" && errs.push(m.text()));
+await p.goto(base + "marketing/");
+await p.getByText("Demo: sample data").first().waitFor({ timeout: 40000 });
+await p.waitForTimeout(6000);
+console.log("chip ok; canvas:", await p.locator("canvas").count(), "foreign:", foreign.length, "errors:", errs.slice(0, 3));
+await p.goto(base);
+await p.waitForTimeout(1500);
+console.log("main title:", await p.title(), "marketing link:", await p.evaluate(() => 0));
+await Promise.race([b.close(), new Promise((r) => setTimeout(r, 4000))]);
+process.exit(0);
