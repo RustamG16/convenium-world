@@ -27,7 +27,7 @@ export function usePresenter() {
       const down = e.key === "ArrowDown" || e.key === "PageDown";
       const up = e.key === "ArrowUp" || e.key === "PageUp";
       if (!down && !up) return;
-      if (document.documentElement.style.overflow === "hidden") return; // handover running
+      if (document.documentElement.dataset.expanded) return; // the universe window is expanded: keys belong to it
       e.preventDefault();
       const dir = down ? 1 : -1;
       const runway = document.getElementById("universe");

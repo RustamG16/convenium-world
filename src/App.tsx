@@ -5,7 +5,9 @@ import { Journey } from "./journey/Journey";
 import { UniverseWindow } from "./universe/UniverseWindow";
 import { hasWebGL, useMedia, useReducedMotion } from "./hooks";
 import { usePresenter } from "./presenter";
-import { About, Academy, Agents, Brand, Connect, Contact, Ecosystem, Idea, Roadmap, Showreel, Traction } from "./sections/Sections";
+import { About, Academy, Agents, Brand, Connect, Contact, Ecosystem, Roadmap, Showreel, Traction } from "./sections/Sections";
+import { SectionIndex } from "./sections/SectionIndex";
+import { Ask, BusinessModel, Company, Faq, GoToMarket, HowItWorks, Market, Problem, Risks, Summary, WhyUs } from "./sections/Pitch";
 
 export default function App() {
   const reduced = useReducedMotion();
@@ -24,20 +26,31 @@ export default function App() {
     <SmoothScroll>
       <main id="main">
         <Journey onMode={onMode} />
+        <Summary />
         <UniverseWindow use3d={use3d} />
-        <Idea />
+        <Problem />
+        <Market />
+        <HowItWorks />
         <Ecosystem />
         <Connect />
         <Agents />
+        <BusinessModel />
+        <GoToMarket />
+        <WhyUs />
         <Showreel />
         <Brand />
         <Academy />
         <Roadmap />
+        <Risks />
+        <Company />
         <Traction />
         <About />
+        <Ask />
+        <Faq />
         <Contact />
       </main>
       <Reveals />
+      <SectionIndex />
     </SmoothScroll>
   );
 }

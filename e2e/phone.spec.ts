@@ -1,5 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { content } from "../src/content";
+import { SECTION_IDS } from "./sections";
 
 test("390 px: the 2D list, panels, no console errors", async ({ page }) => {
   const errors: string[] = [];
@@ -22,9 +23,10 @@ test("390 px: the 2D list, panels, no console errors", async ({ page }) => {
 
 test("390 px: every section renders and there is no sideways scroll", async ({ page }) => {
   await page.goto("/");
-  for (const id of ["idea", "ecosystem", "connect", "agents", "showreel", "brand", "academy", "roadmap", "about", "contact"]) {
-    await expect(page.locator(`#${id}`)).toHaveCount(1);
+  for (const id of SECTION_IDS) {
+    await expect(page.locator(`section#${id}`)).toHaveCount(1);
   }
+  await expect(page.getByRole("navigation", { name: "Sections" })).toBeHidden();
   // walk the page so every reveal has fired, then measure
   const h = await page.evaluate(() => document.documentElement.scrollHeight);
   for (let y = 0; y < h; y += 700) {

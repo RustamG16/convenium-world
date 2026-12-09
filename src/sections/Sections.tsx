@@ -1,5 +1,6 @@
-import { useRef, useState } from "react";
-import { Check, ExternalLink } from "lucide-react";
+import { useId, useRef, useState } from "react";
+import { Check, ChevronDown, ExternalLink } from "lucide-react";
+import { ui } from "../chrome";
 import { content, type AppBlock } from "../content";
 import { asset, useReducedMotion } from "../hooks";
 import { Block, Media } from "../motion/Reveals";
@@ -9,23 +10,36 @@ import { ConnectDiagram } from "./ConnectDiagram";
 
 const Head = ({ text, line }: { text: string; line?: string }) => <SectionHead title={text} line={line} />;
 
-export function Idea() {
-  const { idea } = content;
-  const rows = [idea.problem, idea.answer, idea.audience];
+function AppMore({ app, id }: { app: AppBlock; id: string }) {
+  const [open, setOpen] = useState(false);
+  const d = app.detail;
+  const t = ui.detail;
   return (
-    <section id="idea" className="section" data-step>
-      <div className="wrap">
-        <Head text={idea.headline} />
-        <ul className="grid grid-3">
-          {rows.map((r) => (
-            <Panel as="li" key={r.title} className="card" data-reveal="block">
-              <h3 className="h3">{r.title}</h3>
-              <p className="body">{r.body}</p>
-            </Panel>
-          ))}
-        </ul>
+    <div className="app-more" data-open={open || undefined}>
+      <button type="button" className="btn btn--ghost more-btn" aria-expanded={open} aria-controls={`${id}-more`} onClick={() => setOpen((o) => !o)}>
+        {open ? ui.less : ui.more}
+        <ChevronDown size={16} strokeWidth={1.75} aria-hidden="true" />
+        <span className="sr-only"> about {app.name}</span>
+      </button>
+      <div id={`${id}-more`} role="region" aria-label={`${app.name}: ${ui.more}`} className="disc-region" inert={!open}>
+        <div className="disc-inner more-body">
+          <div className="more-col">
+            <Eyebrow>{t.what}</Eyebrow>
+            <p className="copy">{d.what}</p>
+            <Eyebrow>{t.day}</Eyebrow>
+            <p className="copy">{d.day}</p>
+            <Eyebrow>{t.hub}</Eyebrow>
+            <p className="copy">{d.hub}</p>
+          </div>
+          <div className="more-col">
+            <Eyebrow>{t.live}</Eyebrow>
+            <ul className="facts">{d.live.map((x) => (<li key={x}><Check size={14} strokeWidth={2} aria-hidden="true" />{x}</li>))}</ul>
+            <Eyebrow>{t.planned}</Eyebrow>
+            <ul className="facts facts--plan">{d.planned.map((x) => (<li key={x}><span className="plan-dot" aria-hidden="true" />{x}</li>))}</ul>
+          </div>
+        </div>
       </div>
-    </section>
+    </div>
   );
 }
 
@@ -51,11 +65,12 @@ function AppRow({ app }: { app: AppBlock }) {
         {app.href && (
           <div>
             <LinkButton href={app.href} target="_blank" rel="noopener noreferrer">
-              {app.href.replace(/^https?:\/\//, "").replace(/\/$/, "")}
+              {app.action ?? app.href.replace(/^https?:\/\//, "").replace(/\/$/, "")}
               <ExternalLink size={14} strokeWidth={1.75} aria-hidden="true" />
             </LinkButton>
           </div>
         )}
+        <AppMore app={app} id={`ecosystem-${app.id}`} />
       </div>
       <div className="shot">
         {app.screenshot[0] ? (
