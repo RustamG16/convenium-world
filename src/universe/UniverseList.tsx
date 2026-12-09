@@ -8,7 +8,7 @@ import { EmblemTile, StatusChip } from "../ui";
 export function UniverseList() {
   const [sel, setSel] = useState<string | null>(null);
   const last = useRef<string | null>(null);
-  const root = useRef<HTMLElement>(null);
+  const root = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (sel) last.current = sel;
@@ -22,7 +22,7 @@ export function UniverseList() {
 
   const world = content.worlds.find((w) => w.id === sel);
   return (
-    <section id="worlds" ref={root} className="section worlds-list" aria-label={ui.worldsAria} data-step>
+    <div id="worlds" ref={root} className="worlds-list" aria-label={ui.worldsAria} role="region">
       <ul className="wl">
         {content.worlds.map((w) => (
           <li key={w.id}>
@@ -36,6 +36,6 @@ export function UniverseList() {
         ))}
       </ul>
       {world && <WorldPanel world={world} onClose={() => setSel(null)} variant="sheet" />}
-    </section>
+    </div>
   );
 }

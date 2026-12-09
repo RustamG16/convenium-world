@@ -1,0 +1,1 @@
+.cam-controls{grid-template-columns:repeat(3,44px);align-items:start;gap:8px;display:grid}.cam-controls.phone{grid-template-columns:repeat(7,44px);gap:6px}

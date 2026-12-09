@@ -1,0 +1,1203 @@
+{
+ "generated": "2026-11-30",
+ "source": "Higgsfield (credits)",
+ "sheetModel": "gpt_image_2_6 (quality high, 2k, 1:1)",
+ "meshModel": "sam_3_3d",
+ "rigModel": "3d_rigging (Meshy) with clip 0 Idle",
+ "prompts": "app/docs/redesign/spec.md section 5.3, each assembled as [5.1] + character + [5.2], prefixed with one style-reference sentence; style reference = the anchor lineup image (job 8fdf1f87-67bf-46d6-9c7f-172bd89f3ee2)",
+ "styleAnchor": {
+  "job": "8fdf1f87-67bf-46d6-9c7f-172bd89f3ee2",
+  "prompt": "four-character lineup (strategy chameleon, research mole, matcher rhino-beetle, captain heron) in the 5.1 style, 16:9, quality high, 2k"
+ },
+ "characters": [
+  {
+   "id": "C01",
+   "role": "strategy",
+   "team": "STR",
+   "lead": true,
+   "main": "#b8862e",
+   "files": {
+    "sheet": "strategy-sheet.webp",
+    "portrait": "strategy-portrait-640.webp"
+   },
+   "model3d": {
+    "kind": "reuse-p1",
+    "file": "strategist.glb",
+    "note": "re-dressed 2026-11-30 (green skin recoloured to ochre, navy shirt to charcoal, apron to ochre waistcoat, accessories: chart tube, brass dividers on the crest)"
+   },
+   "jobs": {
+    "sheet": "601aaa10-4532-47e5-aa1a-f52d7dac76e9",
+    "styleReference": "8fdf1f87-67bf-46d6-9c7f-172bd89f3ee2"
+   },
+   "glbStats": {
+    "triangles": 6676,
+    "bones": 24,
+    "animations": [
+     "Armature|Listening_Gesture|baselayer",
+     "Walk"
+    ],
+    "bytes": 409780,
+    "textureSize": 1024,
+    "helperTriangles": 0
+   },
+   "lod": {
+    "file": "strategist-lod.glb",
+    "triangles": 2604,
+    "bytes": 240120,
+    "textureSize": 512
+   },
+   "optimised": {
+    "date": "2026-11-30",
+    "note": "optimised 2026-11-30: decimated, textures 1024 WebP, walk clip added; re-dressed: green skin recoloured to ochre, navy shirt to charcoal, apron to ochre waistcoat, accessories: chart tube, brass dividers on the crest"
+   }
+  },
+  {
+   "id": "C02",
+   "role": "research",
+   "team": "STR",
+   "lead": false,
+   "main": "#4f6273",
+   "files": {
+    "sheet": "research-sheet.webp",
+    "portrait": "research-portrait-640.webp",
+    "glb": "research.glb"
+   },
+   "model3d": {
+    "kind": "own",
+    "file": "research.glb"
+   },
+   "jobs": {
+    "sheet": "2f82c7d2-cab8-436a-ba87-cff5ffc6871d",
+    "styleReference": "8fdf1f87-67bf-46d6-9c7f-172bd89f3ee2",
+    "mesh": "09818a85-a954-417e-b9fd-f7b465bbe7ef",
+    "rig": "ccba9c2c-5cd7-485d-837a-5b19bf316a5c"
+   },
+   "glbStats": {
+    "triangles": 8993,
+    "bones": 24,
+    "animations": [
+     "Armature|Idle|baselayer",
+     "Walk"
+    ],
+    "bytes": 436456,
+    "textureSize": 1024,
+    "helperTriangles": 0
+   },
+   "lod": {
+    "file": "research-lod.glb",
+    "triangles": 2498,
+    "bytes": 187448,
+    "textureSize": 512
+   },
+   "optimised": {
+    "date": "2026-11-30",
+    "note": "optimised 2026-11-30: decimated, textures 1024 WebP, walk clip added"
+   }
+  },
+  {
+   "id": "C03",
+   "role": "intake",
+   "team": "STR",
+   "lead": false,
+   "main": "#e9dfc6",
+   "files": {
+    "sheet": "intake-sheet.webp",
+    "portrait": "intake-portrait-640.webp",
+    "glb": "intake.glb"
+   },
+   "model3d": {
+    "kind": "own",
+    "file": "intake.glb"
+   },
+   "jobs": {
+    "sheet": "677fb316-5cba-4fd1-88fb-124fc17f8b05",
+    "styleReference": "8fdf1f87-67bf-46d6-9c7f-172bd89f3ee2",
+    "mesh": "173c1534-1277-401e-ab8f-93f95555bcea",
+    "rig": "1522959d-a233-4bf1-8c27-be709f74f044"
+   },
+   "glbStats": {
+    "triangles": 7072,
+    "bones": 24,
+    "animations": [
+     "Armature|Idle|baselayer",
+     "Walk"
+    ],
+    "bytes": 363848,
+    "textureSize": 1024,
+    "helperTriangles": 0
+   },
+   "lod": {
+    "file": "intake-lod.glb",
+    "triangles": 2500,
+    "bytes": 188492,
+    "textureSize": 512
+   },
+   "optimised": {
+    "date": "2026-11-30",
+    "note": "optimised 2026-11-30: decimated, textures 1024 WebP, walk clip added"
+   }
+  },
+  {
+   "id": "C04",
+   "role": "scout",
+   "team": "SCT",
+   "lead": true,
+   "main": "#5f6e3a",
+   "files": {
+    "sheet": "scout-sheet.webp",
+    "portrait": "scout-portrait-640.webp"
+   },
+   "model3d": {
+    "kind": "reuse-p1",
+    "file": "analyst.glb",
+    "note": "re-dressed 2026-11-30 (blue skin recoloured to pale lichen grey-green, accessories: copper goggles pushed up, bedroll, antenna pack)"
+   },
+   "jobs": {
+    "sheet": "8877c959-bf1c-40dc-b33d-82887e44a559",
+    "styleReference": "8fdf1f87-67bf-46d6-9c7f-172bd89f3ee2"
+   },
+   "glbStats": {
+    "triangles": 9508,
+    "bones": 24,
+    "animations": [
+     "Armature|Mirror_Viewing|baselayer",
+     "Walk"
+    ],
+    "bytes": 458652,
+    "textureSize": 1024,
+    "helperTriangles": 0
+   },
+   "lod": {
+    "file": "analyst-lod.glb",
+    "triangles": 3008,
+    "bytes": 226508,
+    "textureSize": 512
+   },
+   "optimised": {
+    "date": "2026-11-30",
+    "note": "optimised 2026-11-30: decimated, textures 1024 WebP, walk clip added; re-dressed: blue skin recoloured to pale lichen grey-green, accessories: copper goggles pushed up, bedroll, antenna pack"
+   }
+  },
+  {
+   "id": "C05",
+   "role": "finder",
+   "team": "SCT",
+   "lead": false,
+   "main": "#b5653d",
+   "files": {
+    "sheet": "finder-sheet.webp",
+    "portrait": "finder-portrait-640.webp",
+    "glb": "finder.glb"
+   },
+   "model3d": {
+    "kind": "own",
+    "file": "finder.glb"
+   },
+   "jobs": {
+    "sheet": "70b194ac-dd85-4652-8a03-a809481502af",
+    "styleReference": "8fdf1f87-67bf-46d6-9c7f-172bd89f3ee2",
+    "mesh": "904491a6-4562-4cc2-bf2e-674b4ca3edac",
+    "rig": "08c8f70c-3d12-4121-b04f-6ee650142eb0"
+   },
+   "glbStats": {
+    "triangles": 8988,
+    "bones": 24,
+    "animations": [
+     "Armature|Idle|baselayer",
+     "Walk"
+    ],
+    "bytes": 461356,
+    "textureSize": 1024,
+    "helperTriangles": 0
+   },
+   "lod": {
+    "file": "finder-lod.glb",
+    "triangles": 2496,
+    "bytes": 192584,
+    "textureSize": 512
+   },
+   "optimised": {
+    "date": "2026-11-30",
+    "note": "optimised 2026-11-30: decimated, textures 1024 WebP, walk clip added"
+   }
+  },
+  {
+   "id": "C06",
+   "role": "webcheck",
+   "team": "SCT",
+   "lead": false,
+   "main": "#3d3d3f",
+   "files": {
+    "sheet": "webcheck-sheet.webp",
+    "portrait": "webcheck-portrait-640.webp",
+    "glb": "webcheck.glb"
+   },
+   "model3d": {
+    "kind": "own",
+    "file": "webcheck.glb"
+   },
+   "jobs": {
+    "sheet": "f4e6a79a-31ae-40e1-8ac3-76979a445988",
+    "styleReference": "8fdf1f87-67bf-46d6-9c7f-172bd89f3ee2",
+    "mesh": "57020361-873f-4cdf-9150-94a597c3b1a0",
+    "rig": "8be84ece-0799-47db-9092-ccaa660504e5"
+   },
+   "glbStats": {
+    "triangles": 8304,
+    "bones": 24,
+    "animations": [
+     "Armature|Idle|baselayer",
+     "Walk"
+    ],
+    "bytes": 395980,
+    "textureSize": 1024,
+    "helperTriangles": 0
+   },
+   "lod": {
+    "file": "webcheck-lod.glb",
+    "triangles": 2500,
+    "bytes": 187912,
+    "textureSize": 512
+   },
+   "optimised": {
+    "date": "2026-11-30",
+    "note": "optimised 2026-11-30: decimated, textures 1024 WebP, walk clip added"
+   }
+  },
+  {
+   "id": "C07",
+   "role": "qualifier",
+   "team": "QLF",
+   "lead": true,
+   "main": "#4f7d6e",
+   "files": {
+    "sheet": "qualifier-sheet.webp",
+    "portrait": "qualifier-portrait-640.webp",
+    "glb": "qualifier.glb"
+   },
+   "model3d": {
+    "kind": "own",
+    "file": "qualifier.glb"
+   },
+   "jobs": {
+    "sheet": "3567cb08-6ee7-440f-8eab-71ada6f1ed64",
+    "styleReference": "8fdf1f87-67bf-46d6-9c7f-172bd89f3ee2",
+    "mesh": "24f3c75c-bab5-4c83-bf82-d55bd58994a3",
+    "rig": "8914eb78-4cb6-4ca9-9c96-cc13b0f71ac3"
+   },
+   "glbStats": {
+    "triangles": 8999,
+    "bones": 24,
+    "animations": [
+     "Armature|Idle|baselayer",
+     "Walk"
+    ],
+    "bytes": 418928,
+    "textureSize": 1024,
+    "helperTriangles": 0
+   },
+   "lod": {
+    "file": "qualifier-lod.glb",
+    "triangles": 2500,
+    "bytes": 187476,
+    "textureSize": 512
+   },
+   "optimised": {
+    "date": "2026-11-30",
+    "note": "optimised 2026-11-30: decimated, textures 1024 WebP, walk clip added"
+   }
+  },
+  {
+   "id": "C08",
+   "role": "profiler",
+   "team": "QLF",
+   "lead": false,
+   "main": "#c79a4a",
+   "files": {
+    "sheet": "profiler-sheet.webp",
+    "portrait": "profiler-portrait-640.webp",
+    "glb": "profiler.glb"
+   },
+   "model3d": {
+    "kind": "own",
+    "file": "profiler.glb"
+   },
+   "jobs": {
+    "sheet": "92e46f99-0779-491a-8eb9-3234818f1536",
+    "styleReference": "8fdf1f87-67bf-46d6-9c7f-172bd89f3ee2",
+    "mesh": "6fa45f30-96c3-4887-8cf2-a81b0cbae998",
+    "rig": "4730df0f-074d-4228-97cc-338613428593"
+   },
+   "glbStats": {
+    "triangles": 8438,
+    "bones": 24,
+    "animations": [
+     "Armature|Idle|baselayer",
+     "Walk"
+    ],
+    "bytes": 422772,
+    "textureSize": 1024,
+    "helperTriangles": 0
+   },
+   "lod": {
+    "file": "profiler-lod.glb",
+    "triangles": 2500,
+    "bytes": 194712,
+    "textureSize": 512
+   },
+   "optimised": {
+    "date": "2026-11-30",
+    "note": "optimised 2026-11-30: decimated, textures 1024 WebP, walk clip added"
+   }
+  },
+  {
+   "id": "C09",
+   "role": "matcher",
+   "team": "QLF",
+   "lead": false,
+   "main": "#8a8a86",
+   "files": {
+    "sheet": "matcher-sheet.webp",
+    "portrait": "matcher-portrait-640.webp"
+   },
+   "model3d": {
+    "kind": "stand-in",
+    "file": "analyst.glb",
+    "tint": "#8a8a86",
+    "note": "deterministic stand-in body until a GLB exists (inside a team crewMap.teamCrew may pick another spread body so no two team-mates share one); the 2D sheet and portrait are its own"
+   },
+   "jobs": {
+    "sheet": "c39628c2-7783-4993-aa64-e0c00aad1e1e",
+    "styleReference": "8fdf1f87-67bf-46d6-9c7f-172bd89f3ee2"
+   },
+   "glbStats": {
+    "triangles": 9508,
+    "bones": 24,
+    "animations": [
+     "Armature|Mirror_Viewing|baselayer",
+     "Walk"
+    ],
+    "bytes": 458652,
+    "textureSize": 1024,
+    "helperTriangles": 0
+   },
+   "lod": {
+    "file": "analyst-lod.glb",
+    "triangles": 3008,
+    "bytes": 226508,
+    "textureSize": 512
+   },
+   "optimised": {
+    "date": "2026-11-30",
+    "note": "optimised 2026-11-30: decimated, textures 1024 WebP, walk clip added; re-dressed: blue skin recoloured to pale lichen grey-green, accessories: copper goggles pushed up, bedroll, antenna pack"
+   }
+  },
+  {
+   "id": "C10",
+   "role": "offer",
+   "team": "OFR",
+   "lead": true,
+   "main": "#a8592f",
+   "files": {
+    "sheet": "offer-sheet.webp",
+    "portrait": "offer-portrait-640.webp"
+   },
+   "model3d": {
+    "kind": "reuse-p1",
+    "file": "engineer.glb",
+    "note": "re-dressed 2026-11-30 (dark chitin recoloured to copper, accessories: draughtsman visor cap, cream scarf, ink bottle)"
+   },
+   "jobs": {
+    "sheet": "38908336-579c-4217-8f31-765a4e5ff038",
+    "styleReference": "8fdf1f87-67bf-46d6-9c7f-172bd89f3ee2"
+   },
+   "glbStats": {
+    "triangles": 7402,
+    "bones": 24,
+    "animations": [
+     "Armature|Grip_and_Throw_Down|baselayer",
+     "Walk"
+    ],
+    "bytes": 419812,
+    "textureSize": 1024,
+    "helperTriangles": 0
+   },
+   "lod": {
+    "file": "engineer-lod.glb",
+    "triangles": 2944,
+    "bytes": 218556,
+    "textureSize": 512
+   },
+   "optimised": {
+    "date": "2026-11-30",
+    "note": "optimised 2026-11-30: decimated, textures 1024 WebP, walk clip added; re-dressed: dark chitin recoloured to copper, accessories: draughtsman visor cap, cream scarf, ink bottle"
+   }
+  },
+  {
+   "id": "C11",
+   "role": "mailer",
+   "team": "OFR",
+   "lead": false,
+   "main": "#2f5a5e",
+   "files": {
+    "sheet": "mailer-sheet.webp",
+    "portrait": "mailer-portrait-640.webp",
+    "glb": "mailer.glb"
+   },
+   "model3d": {
+    "kind": "own",
+    "file": "mailer.glb"
+   },
+   "jobs": {
+    "sheet": "ab7a2a8f-6506-410e-a9ff-bd98d05a498c",
+    "styleReference": "8fdf1f87-67bf-46d6-9c7f-172bd89f3ee2",
+    "mesh": "9d7a8279-03eb-4698-a784-e54ac50d0c8e",
+    "rig": "c8c6cb04-da31-46cd-8733-2c939ece6353"
+   },
+   "glbStats": {
+    "triangles": 8983,
+    "bones": 24,
+    "animations": [
+     "Armature|Idle|baselayer",
+     "Walk"
+    ],
+    "bytes": 452844,
+    "textureSize": 1024,
+    "helperTriangles": 0
+   },
+   "lod": {
+    "file": "mailer-lod.glb",
+    "triangles": 2490,
+    "bytes": 183832,
+    "textureSize": 512
+   },
+   "optimised": {
+    "date": "2026-11-30",
+    "note": "optimised 2026-11-30: decimated, textures 1024 WebP, walk clip added"
+   }
+  },
+  {
+   "id": "C12",
+   "role": "letter",
+   "team": "OFR",
+   "lead": false,
+   "main": "#d8c08a",
+   "files": {
+    "sheet": "letter-sheet.webp",
+    "portrait": "letter-portrait-640.webp"
+   },
+   "model3d": {
+    "kind": "stand-in",
+    "file": "strategist.glb",
+    "tint": "#d8c08a",
+    "note": "deterministic stand-in body until a GLB exists (inside a team crewMap.teamCrew may pick another spread body so no two team-mates share one); the 2D sheet and portrait are its own"
+   },
+   "jobs": {
+    "sheet": "eaa3a592-4f8d-4d79-b92e-ba4f06dccef3",
+    "styleReference": "8fdf1f87-67bf-46d6-9c7f-172bd89f3ee2"
+   },
+   "glbStats": {
+    "triangles": 6676,
+    "bones": 24,
+    "animations": [
+     "Armature|Listening_Gesture|baselayer",
+     "Walk"
+    ],
+    "bytes": 409780,
+    "textureSize": 1024,
+    "helperTriangles": 0
+   },
+   "lod": {
+    "file": "strategist-lod.glb",
+    "triangles": 2604,
+    "bytes": 240120,
+    "textureSize": 512
+   },
+   "optimised": {
+    "date": "2026-11-30",
+    "note": "optimised 2026-11-30: decimated, textures 1024 WebP, walk clip added; re-dressed: green skin recoloured to ochre, navy shirt to charcoal, apron to ochre waistcoat, accessories: chart tube, brass dividers on the crest"
+   }
+  },
+  {
+   "id": "C13",
+   "role": "closer",
+   "team": "CLS",
+   "lead": true,
+   "main": "#d9744a",
+   "files": {
+    "sheet": "closer-sheet.webp",
+    "portrait": "closer-portrait-640.webp",
+    "glb": "closer.glb"
+   },
+   "model3d": {
+    "kind": "own",
+    "file": "closer.glb"
+   },
+   "jobs": {
+    "sheet": "9b3bd07c-c5b8-44bf-b608-0206e404782c",
+    "styleReference": "8fdf1f87-67bf-46d6-9c7f-172bd89f3ee2",
+    "mesh": "7d0f4985-3b2a-4ca2-ba07-3d5e9696f81b",
+    "rig": "855ca681-67aa-4b2a-8a04-c6534f3e03c7"
+   },
+   "glbStats": {
+    "triangles": 8995,
+    "bones": 24,
+    "animations": [
+     "Armature|Idle|baselayer",
+     "Walk"
+    ],
+    "bytes": 459292,
+    "textureSize": 1024,
+    "helperTriangles": 0
+   },
+   "lod": {
+    "file": "closer-lod.glb",
+    "triangles": 2496,
+    "bytes": 184472,
+    "textureSize": 512
+   },
+   "optimised": {
+    "date": "2026-11-30",
+    "note": "optimised 2026-11-30: decimated, textures 1024 WebP, walk clip added"
+   }
+  },
+  {
+   "id": "C14",
+   "role": "followup",
+   "team": "CLS",
+   "lead": false,
+   "main": "#8d9a78",
+   "files": {
+    "sheet": "followup-sheet.webp",
+    "portrait": "followup-portrait-640.webp",
+    "glb": "followup.glb"
+   },
+   "model3d": {
+    "kind": "own",
+    "file": "followup.glb"
+   },
+   "jobs": {
+    "sheet": "b11c9b26-7dca-40ce-9790-f87629fa38a5",
+    "styleReference": "8fdf1f87-67bf-46d6-9c7f-172bd89f3ee2",
+    "mesh": "24feff01-d11d-463d-aa32-2a6a70af12e2",
+    "rig": "c4e0d865-b26e-437c-8121-6bff168d526d"
+   },
+   "glbStats": {
+    "triangles": 8780,
+    "bones": 24,
+    "animations": [
+     "Armature|Idle|baselayer",
+     "Walk"
+    ],
+    "bytes": 429704,
+    "textureSize": 1024,
+    "helperTriangles": 0
+   },
+   "lod": {
+    "file": "followup-lod.glb",
+    "triangles": 2500,
+    "bytes": 193260,
+    "textureSize": 512
+   },
+   "optimised": {
+    "date": "2026-11-30",
+    "note": "optimised 2026-11-30: decimated, textures 1024 WebP, walk clip added"
+   }
+  },
+  {
+   "id": "C15",
+   "role": "prep",
+   "team": "CLS",
+   "lead": false,
+   "main": "#6b4a32",
+   "files": {
+    "sheet": "prep-sheet.webp",
+    "portrait": "prep-portrait-640.webp",
+    "glb": "prep.glb"
+   },
+   "model3d": {
+    "kind": "own",
+    "file": "prep.glb"
+   },
+   "jobs": {
+    "sheet": "c77d02c3-5662-4842-90f3-08967442c7d0",
+    "styleReference": "8fdf1f87-67bf-46d6-9c7f-172bd89f3ee2",
+    "mesh": "ec2ad91f-8c55-4ea6-9577-727ff9e510b0",
+    "rig": "47fec268-0b3f-4e1c-a498-8f658e3173b8"
+   },
+   "glbStats": {
+    "triangles": 8997,
+    "bones": 24,
+    "animations": [
+     "Armature|Idle|baselayer",
+     "Walk"
+    ],
+    "bytes": 460648,
+    "textureSize": 1024,
+    "helperTriangles": 0
+   },
+   "note": "a colour-emphasis sentence was added (saffron coat as a main colour, no trousers); first take 29646f00-f703-4124-b781-adfeb63ee3a2 rejected",
+   "lod": {
+    "file": "prep-lod.glb",
+    "triangles": 2494,
+    "bytes": 197460,
+    "textureSize": 512
+   },
+   "optimised": {
+    "date": "2026-11-30",
+    "note": "optimised 2026-11-30: decimated, textures 1024 WebP, walk clip added"
+   }
+  },
+  {
+   "id": "C16",
+   "role": "seo",
+   "team": "SEO",
+   "lead": true,
+   "main": "#2f5240",
+   "files": {
+    "sheet": "seo-sheet.webp",
+    "portrait": "seo-portrait-640.webp",
+    "glb": "seo.glb"
+   },
+   "model3d": {
+    "kind": "own",
+    "file": "seo.glb"
+   },
+   "jobs": {
+    "sheet": "cfaba457-3e67-42c3-8199-0e2bb2fbd4e7",
+    "styleReference": "8fdf1f87-67bf-46d6-9c7f-172bd89f3ee2",
+    "mesh": "76208903-4e72-49a8-807b-5bd0e7ff4003",
+    "rig": "99affe1e-dac8-4b61-9b83-1856d2f4b6d4"
+   },
+   "glbStats": {
+    "triangles": 7408,
+    "bones": 24,
+    "animations": [
+     "Armature|Idle|baselayer",
+     "Walk"
+    ],
+    "bytes": 392208,
+    "textureSize": 1024,
+    "helperTriangles": 0
+   },
+   "lod": {
+    "file": "seo-lod.glb",
+    "triangles": 2494,
+    "bytes": 192308,
+    "textureSize": 512
+   },
+   "optimised": {
+    "date": "2026-11-30",
+    "note": "optimised 2026-11-30: decimated, textures 1024 WebP, walk clip added"
+   }
+  },
+  {
+   "id": "C17",
+   "role": "local",
+   "team": "SEO",
+   "lead": false,
+   "main": "#a89a6c",
+   "files": {
+    "sheet": "local-sheet.webp",
+    "portrait": "local-portrait-640.webp",
+    "glb": "local.glb"
+   },
+   "model3d": {
+    "kind": "own",
+    "file": "local.glb"
+   },
+   "jobs": {
+    "sheet": "7ddf0d09-e625-4d7f-9bbe-f496c66612a2",
+    "styleReference": "8fdf1f87-67bf-46d6-9c7f-172bd89f3ee2",
+    "mesh": "53bc6e67-2f5a-4d83-a4e0-2d09ff470bc4",
+    "rig": "fa33285c-3125-4d6d-be75-5a30529f0381"
+   },
+   "glbStats": {
+    "triangles": 8995,
+    "bones": 24,
+    "animations": [
+     "Armature|Idle|baselayer",
+     "Walk"
+    ],
+    "bytes": 489396,
+    "textureSize": 1024,
+    "helperTriangles": 0
+   },
+   "lod": {
+    "file": "local-lod.glb",
+    "triangles": 2498,
+    "bytes": 195380,
+    "textureSize": 512
+   },
+   "optimised": {
+    "date": "2026-11-30",
+    "note": "optimised 2026-11-30: decimated, textures 1024 WebP, walk clip added"
+   }
+  },
+  {
+   "id": "C18",
+   "role": "pages",
+   "team": "SEO",
+   "lead": false,
+   "main": "#ddd2bb",
+   "files": {
+    "sheet": "pages-sheet.webp",
+    "portrait": "pages-portrait-640.webp",
+    "glb": "pages.glb"
+   },
+   "model3d": {
+    "kind": "own",
+    "file": "pages.glb"
+   },
+   "jobs": {
+    "sheet": "1081e1d3-cdcc-4185-9e02-71b243b9f6d4",
+    "styleReference": "8fdf1f87-67bf-46d6-9c7f-172bd89f3ee2",
+    "mesh": "8cef96b8-259e-4234-a12b-fc30f58539ca",
+    "rig": "cda8b607-6eb8-40e2-ae4b-0db8e3449662"
+   },
+   "glbStats": {
+    "triangles": 4946,
+    "bones": 24,
+    "animations": [
+     "Armature|Idle|baselayer",
+     "Walk"
+    ],
+    "bytes": 321380,
+    "textureSize": 1024,
+    "helperTriangles": 0
+   },
+   "lod": {
+    "file": "pages-lod.glb",
+    "triangles": 2500,
+    "bytes": 192280,
+    "textureSize": 512
+   },
+   "optimised": {
+    "date": "2026-11-30",
+    "note": "optimised 2026-11-30: decimated, textures 1024 WebP, walk clip added"
+   }
+  },
+  {
+   "id": "C19",
+   "role": "content",
+   "team": "SOC",
+   "lead": true,
+   "main": "#dba23c",
+   "files": {
+    "sheet": "content-sheet.webp",
+    "portrait": "content-portrait-640.webp"
+   },
+   "model3d": {
+    "kind": "reuse-p1",
+    "file": "producer.glb",
+    "note": "re-dressed 2026-11-30 (khaki overalls recoloured to saffron, accessories: saffron headband, film slate, notebook)"
+   },
+   "jobs": {
+    "sheet": "181bcea7-8f68-4d2d-8859-23beac4b5b20",
+    "styleReference": "8fdf1f87-67bf-46d6-9c7f-172bd89f3ee2"
+   },
+   "glbStats": {
+    "triangles": 9338,
+    "bones": 24,
+    "animations": [
+     "Armature|Male_Bend_Over_Pick_Up|baselayer",
+     "Walk"
+    ],
+    "bytes": 491424,
+    "textureSize": 1024,
+    "helperTriangles": 0
+   },
+   "lod": {
+    "file": "producer-lod.glb",
+    "triangles": 2842,
+    "bytes": 222952,
+    "textureSize": 512
+   },
+   "optimised": {
+    "date": "2026-11-30",
+    "note": "optimised 2026-11-30: decimated, textures 1024 WebP, walk clip added; re-dressed: khaki overalls recoloured to saffron, accessories: saffron headband, film slate, notebook"
+   }
+  },
+  {
+   "id": "C20",
+   "role": "captions",
+   "team": "SOC",
+   "lead": false,
+   "main": "#4d6580",
+   "files": {
+    "sheet": "captions-sheet.webp",
+    "portrait": "captions-portrait-640.webp",
+    "glb": "captions.glb"
+   },
+   "model3d": {
+    "kind": "own",
+    "file": "captions.glb"
+   },
+   "jobs": {
+    "sheet": "6f6d933d-0116-4944-8b99-e406afc0bb6e",
+    "styleReference": "8fdf1f87-67bf-46d6-9c7f-172bd89f3ee2",
+    "mesh": "82d2fe81-5500-4e28-b961-e8508518cc5b",
+    "rig": "77366eb5-89b7-4484-8740-3ac5079d5f2d"
+   },
+   "glbStats": {
+    "triangles": 7198,
+    "bones": 24,
+    "animations": [
+     "Armature|Idle|baselayer",
+     "Walk"
+    ],
+    "bytes": 354728,
+    "textureSize": 1024,
+    "helperTriangles": 0
+   },
+   "lod": {
+    "file": "captions-lod.glb",
+    "triangles": 2500,
+    "bytes": 183236,
+    "textureSize": 512
+   },
+   "optimised": {
+    "date": "2026-11-30",
+    "note": "optimised 2026-11-30: decimated, textures 1024 WebP, walk clip added"
+   }
+  },
+  {
+   "id": "C21",
+   "role": "visuals",
+   "team": "SOC",
+   "lead": false,
+   "main": "#7c4b2e",
+   "files": {
+    "sheet": "visuals-sheet.webp",
+    "portrait": "visuals-portrait-640.webp"
+   },
+   "model3d": {
+    "kind": "stand-in",
+    "file": "producer.glb",
+    "tint": "#7c4b2e",
+    "note": "deterministic stand-in body until a GLB exists (inside a team crewMap.teamCrew may pick another spread body so no two team-mates share one); the 2D sheet and portrait are its own"
+   },
+   "jobs": {
+    "sheet": "456fd448-33b6-44cf-81b4-5f4a32f15333",
+    "styleReference": "8fdf1f87-67bf-46d6-9c7f-172bd89f3ee2"
+   },
+   "note": "a colour-emphasis sentence was added (vest and scarf cool lichen green, not yellow); first take d957f8d5-bb9f-4f9c-ad53-fbab84e833bb rejected",
+   "glbStats": {
+    "triangles": 9338,
+    "bones": 24,
+    "animations": [
+     "Armature|Male_Bend_Over_Pick_Up|baselayer",
+     "Walk"
+    ],
+    "bytes": 491424,
+    "textureSize": 1024,
+    "helperTriangles": 0
+   },
+   "lod": {
+    "file": "producer-lod.glb",
+    "triangles": 2842,
+    "bytes": 222952,
+    "textureSize": 512
+   },
+   "optimised": {
+    "date": "2026-11-30",
+    "note": "optimised 2026-11-30: decimated, textures 1024 WebP, walk clip added; re-dressed: khaki overalls recoloured to saffron, accessories: saffron headband, film slate, notebook"
+   }
+  },
+  {
+   "id": "C22",
+   "role": "adtest",
+   "team": "SOC",
+   "lead": false,
+   "main": "#cdbb8f",
+   "files": {
+    "sheet": "adtest-sheet.webp",
+    "portrait": "adtest-portrait-640.webp",
+    "glb": "adtest.glb"
+   },
+   "model3d": {
+    "kind": "own",
+    "file": "adtest.glb"
+   },
+   "jobs": {
+    "sheet": "39ab5aa4-374b-4014-88d0-18b70b3e8434",
+    "styleReference": "8fdf1f87-67bf-46d6-9c7f-172bd89f3ee2",
+    "mesh": "8b287c0c-7d92-4ea8-a1fe-6822f9325437",
+    "rig": "a709c178-45d4-4dfb-b306-c72d4a253dbe"
+   },
+   "glbStats": {
+    "triangles": 8993,
+    "bones": 24,
+    "animations": [
+     "Armature|Idle|baselayer",
+     "Walk"
+    ],
+    "bytes": 455580,
+    "textureSize": 1024,
+    "helperTriangles": 0
+   },
+   "lod": {
+    "file": "adtest-lod.glb",
+    "triangles": 2500,
+    "bytes": 185928,
+    "textureSize": 512
+   },
+   "optimised": {
+    "date": "2026-11-30",
+    "note": "optimised 2026-11-30: decimated, textures 1024 WebP, walk clip added"
+   }
+  },
+  {
+   "id": "C23",
+   "role": "analytics",
+   "team": "MSR",
+   "lead": true,
+   "main": "#b58a3a",
+   "files": {
+    "sheet": "analytics-sheet.webp",
+    "portrait": "analytics-portrait-640.webp"
+   },
+   "model3d": {
+    "kind": "reuse-p1",
+    "file": "metrics.glb",
+    "note": "re-dressed 2026-11-30 (blue steel panels recoloured to brass, accessories: leather tool strap, brass wrist readout, pouch)"
+   },
+   "jobs": {
+    "sheet": "d8085852-1121-4306-bc7b-fca19b16c62e",
+    "styleReference": "8fdf1f87-67bf-46d6-9c7f-172bd89f3ee2"
+   },
+   "glbStats": {
+    "triangles": 6800,
+    "bones": 24,
+    "animations": [
+     "Armature|Agree_Gesture|baselayer",
+     "Walk"
+    ],
+    "bytes": 503504,
+    "textureSize": 1024,
+    "helperTriangles": 0
+   },
+   "lod": {
+    "file": "metrics-lod.glb",
+    "triangles": 2844,
+    "bytes": 302332,
+    "textureSize": 512
+   },
+   "optimised": {
+    "date": "2026-11-30",
+    "note": "optimised 2026-11-30: decimated, textures 1024 WebP, walk clip added; re-dressed: blue steel panels recoloured to brass, accessories: leather tool strap, brass wrist readout, pouch"
+   }
+  },
+  {
+   "id": "C24",
+   "role": "searchdata",
+   "team": "MSR",
+   "lead": false,
+   "main": "#a3a46f",
+   "files": {
+    "sheet": "searchdata-sheet.webp",
+    "portrait": "searchdata-portrait-640.webp"
+   },
+   "model3d": {
+    "kind": "stand-in",
+    "file": "producer.glb",
+    "tint": "#a3a46f",
+    "note": "deterministic stand-in body until a GLB exists (inside a team crewMap.teamCrew may pick another spread body so no two team-mates share one); the 2D sheet and portrait are its own"
+   },
+   "jobs": {
+    "sheet": "3e7b5354-0a72-463a-8cf2-6bc631deaf42",
+    "styleReference": "8fdf1f87-67bf-46d6-9c7f-172bd89f3ee2"
+   },
+   "glbStats": {
+    "triangles": 9338,
+    "bones": 24,
+    "animations": [
+     "Armature|Male_Bend_Over_Pick_Up|baselayer",
+     "Walk"
+    ],
+    "bytes": 491424,
+    "textureSize": 1024,
+    "helperTriangles": 0
+   },
+   "lod": {
+    "file": "producer-lod.glb",
+    "triangles": 2842,
+    "bytes": 222952,
+    "textureSize": 512
+   },
+   "optimised": {
+    "date": "2026-11-30",
+    "note": "optimised 2026-11-30: decimated, textures 1024 WebP, walk clip added; re-dressed: khaki overalls recoloured to saffron, accessories: saffron headband, film slate, notebook"
+   }
+  },
+  {
+   "id": "C25",
+   "role": "socialdata",
+   "team": "MSR",
+   "lead": false,
+   "main": "#34312e",
+   "files": {
+    "sheet": "socialdata-sheet.webp",
+    "portrait": "socialdata-portrait-640.webp",
+    "glb": "socialdata.glb"
+   },
+   "model3d": {
+    "kind": "own",
+    "file": "socialdata.glb"
+   },
+   "jobs": {
+    "sheet": "96191256-790e-4328-a893-ff9dbb1221b1",
+    "styleReference": "8fdf1f87-67bf-46d6-9c7f-172bd89f3ee2",
+    "mesh": "82a9433e-a1d5-486a-b533-901ad732809a",
+    "rig": "b52f8099-a982-4e4e-b1f9-32ea8406b281"
+   },
+   "glbStats": {
+    "triangles": 8998,
+    "bones": 24,
+    "animations": [
+     "Armature|Idle|baselayer",
+     "Walk"
+    ],
+    "bytes": 409092,
+    "textureSize": 1024,
+    "helperTriangles": 0
+   },
+   "lod": {
+    "file": "socialdata-lod.glb",
+    "triangles": 2500,
+    "bytes": 184096,
+    "textureSize": 512
+   },
+   "optimised": {
+    "date": "2026-11-30",
+    "note": "optimised 2026-11-30: decimated, textures 1024 WebP, walk clip added"
+   }
+  },
+  {
+   "id": "C26",
+   "role": "reviewer",
+   "team": "BRIDGE",
+   "lead": false,
+   "main": "#ece4d2",
+   "files": {
+    "sheet": "reviewer-sheet.webp",
+    "portrait": "reviewer-portrait-640.webp"
+   },
+   "model3d": {
+    "kind": "reuse-p1",
+    "file": "critic.glb",
+    "note": "re-dressed 2026-11-30 (blue-grey crystal re-textured to milky ivory quartz (no violet), accessories: five-spike crown, graphite sash, satchel)"
+   },
+   "jobs": {
+    "sheet": "b911aaf8-6838-492a-814d-00b0e7c20e1b",
+    "styleReference": "8fdf1f87-67bf-46d6-9c7f-172bd89f3ee2"
+   },
+   "glbStats": {
+    "triangles": 4194,
+    "bones": 24,
+    "animations": [
+     "Armature|Hand_on_Hip_Gesture|baselayer",
+     "Walk"
+    ],
+    "bytes": 268164,
+    "textureSize": 1024,
+    "helperTriangles": 0
+   },
+   "lod": {
+    "file": "critic-lod.glb",
+    "triangles": 2562,
+    "bytes": 183864,
+    "textureSize": 512
+   },
+   "optimised": {
+    "date": "2026-11-30",
+    "note": "optimised 2026-11-30: decimated, textures 1024 WebP, walk clip added; re-dressed: blue-grey crystal re-textured to milky ivory quartz (no violet), accessories: five-spike crown, graphite sash, satchel"
+   }
+  },
+  {
+   "id": "C27",
+   "role": "architect",
+   "team": "BRIDGE",
+   "lead": false,
+   "main": "#8b8680",
+   "files": {
+    "sheet": "architect-sheet.webp",
+    "portrait": "architect-portrait-640.webp",
+    "glb": "architect.glb"
+   },
+   "model3d": {
+    "kind": "own",
+    "file": "architect.glb"
+   },
+   "jobs": {
+    "sheet": "0d4e3c89-0df9-427a-a0e9-1c6870b1510d",
+    "styleReference": "8fdf1f87-67bf-46d6-9c7f-172bd89f3ee2",
+    "mesh": "b6b0abb5-7b2a-4fb0-b3ab-8d7c3498ade1",
+    "rig": "b8ac100d-5410-4fd5-a25e-b6b9e204a08d"
+   },
+   "glbStats": {
+    "triangles": 8989,
+    "bones": 24,
+    "animations": [
+     "Armature|Idle|baselayer",
+     "Walk"
+    ],
+    "bytes": 483640,
+    "textureSize": 1024,
+    "helperTriangles": 0
+   },
+   "lod": {
+    "file": "architect-lod.glb",
+    "triangles": 2492,
+    "bytes": 188152,
+    "textureSize": 512
+   },
+   "optimised": {
+    "date": "2026-11-30",
+    "note": "optimised 2026-11-30: decimated, textures 1024 WebP, walk clip added"
+   }
+  },
+  {
+   "id": "C28",
+   "role": "captain",
+   "team": "BRIDGE",
+   "lead": false,
+   "main": "#26324a",
+   "files": {
+    "sheet": "captain-sheet.webp",
+    "portrait": "captain-portrait-640.webp"
+   },
+   "model3d": {
+    "kind": "reuse-p1",
+    "file": "captain.glb",
+    "note": "re-dressed 2026-11-30 (grey coat recoloured to midnight navy, accessories: ochre cravat, brass monocle, scroll)"
+   },
+   "jobs": {
+    "sheet": "7589ea9e-93ec-48de-a59d-03d0b8feb764",
+    "styleReference": "8fdf1f87-67bf-46d6-9c7f-172bd89f3ee2"
+   },
+   "glbStats": {
+    "triangles": 8480,
+    "bones": 24,
+    "animations": [
+     "Armature|Talk_with_Hands_Open|baselayer",
+     "Walk"
+    ],
+    "bytes": 383360,
+    "textureSize": 1024,
+    "helperTriangles": 0
+   },
+   "lod": {
+    "file": "captain-lod.glb",
+    "triangles": 3188,
+    "bytes": 190728,
+    "textureSize": 512
+   },
+   "optimised": {
+    "date": "2026-11-30",
+    "note": "optimised 2026-11-30: decimated, textures 1024 WebP, walk clip added; re-dressed: grey coat recoloured to midnight navy, accessories: ochre cravat, brass monocle, scroll"
+   }
+  }
+ ],
+ "glbNotes": "glbStats.triangles include the accessory meshes of re-dressed rigs. The \"Icosphere\" helper counted earlier (helperTriangles 80) is a bone-shape object the Blender importer adds; it was never inside the GLB files. All 24 rigs share one 24-bone skeleton; every GLB has its original loop first and a \"Walk\" clip (1 s, in place). Each model has a low LOD, <name>-lod.glb."
+}

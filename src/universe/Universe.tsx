@@ -1,7 +1,8 @@
 /**
  * The live universe, ported from the hub's UniverseView (convenium-hub origin/main, src/app/system/universe):
- * orbit camera, star field, key light at the centre, planet shaders with atmosphere, orbit lines, asteroid belt,
- * bloom and vignette, the station model, and the camera flight to a selected world. Worlds come from content.worlds.
+ * orbit camera, star field, key light at the centre, asteroid belt, bloom and vignette, the station model and the
+ * camera flight to a selected world. Here every app is a SHIP docked around the station (ship GLB tinted with the app
+ * colour). Worlds come from content.worlds. The scene lives in the page's universe window (it fills its parent).
  */
 import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
@@ -11,8 +12,7 @@ import * as THREE from "three";
 import type { World } from "../content";
 import { EmblemTile } from "../ui";
 import { asset } from "../hooks";
-import { atmosphereFragment, planetFragment, planetVertex } from "./shaders";
-import { layoutWorlds, ORBITS, type WorldPlace } from "./layout";
+import { DOCK_RADIUS, layoutShips, RING_STRETCH, SHIP_FIT, STATION_FIT, type ShipPlace } from "./layout";
 
 export interface IntroState {
   /** 0 = camera at the far pose, 1 = at the overview. Driven by the handover timeline. */
@@ -20,11 +20,12 @@ export interface IntroState {
 }
 
 const BG = "#0F0C0C";
-const OVERVIEW_POS = window.innerWidth / window.innerHeight > 1.5 ? new THREE.Vector3(0, 15, 21.5) : new THREE.Vector3(0, 19, 27);
+const overviewPos = (aspect: number) => (aspect > 1.45 ? new THREE.Vector3(0, 15, 23.5) : new THREE.Vector3(0, 19, 30));
 const FAR_POS = new THREE.Vector3(0, 46, 70);
 const UP = new THREE.Vector3(0, 1, 0);
 const STATION_URL = asset("media/models/station.glb");
 const SHIP_URL = asset("media/models/ships/ship-a.glb");
+const STATION_RADIUS = STATION_FIT / 2;
 const easeOut = (t: number) => 1 - Math.pow(1 - t, 4);
 
 function mulberry(seed: number) {
@@ -159,13 +160,11 @@ function AshModel({ url, fit, color, emissive }: { url: string; fit: number; col
 function ProceduralStation() {
   return (
     <group>
-      <mesh rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[0.9, 0.12, 12, 48]} /><meshStandardMaterial color="#8A7F78" metalness={0.8} roughness={0.4} /></mesh>
-      <mesh><cylinderGeometry args={[0.22, 0.22, 1.4, 16]} /><meshStandardMaterial color="#5E5450" metalness={0.8} roughness={0.4} /></mesh>
+      <mesh rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[1.9, 0.24, 12, 48]} /><meshStandardMaterial color="#8A7F78" metalness={0.8} roughness={0.4} /></mesh>
+      <mesh><cylinderGeometry args={[0.45, 0.45, 2.8, 16]} /><meshStandardMaterial color="#5E5450" metalness={0.8} roughness={0.4} /></mesh>
     </group>
   );
 }
-
-const STATION_PLACE = { size: 2.4 };
 
 function Station({ turn, hovered, onSelect, onHover }: { turn: boolean; hovered: boolean; onSelect(id: string): void; onHover(id: string | null): void }) {
   const spin = useRef<THREE.Group>(null);
@@ -173,7 +172,7 @@ function Station({ turn, hovered, onSelect, onHover }: { turn: boolean; hovered:
   const { invalidate } = useThree();
   useEffect(() => invalidate(), [hovered, invalidate]);
   useFrame((_, d) => {
-    if (turn && spin.current) spin.current.rotation.y += d * 0.15;
+    if (turn && spin.current) spin.current.rotation.y += d * 0.12;
   });
   const handlers = {
     onClick: (e: ThreeEvent<MouseEvent>) => { e.stopPropagation(); onSelect("station"); },
@@ -182,78 +181,86 @@ function Station({ turn, hovered, onSelect, onHover }: { turn: boolean; hovered:
   };
   return (
     <group>
-      <sprite scale={[9, 9, 1]}>
-        <spriteMaterial map={halo} transparent depthWrite={false} blending={THREE.AdditiveBlending} opacity={hovered ? 0.8 : 0.55} />
+      <sprite scale={[16, 16, 1]}>
+        <spriteMaterial map={halo} transparent depthWrite={false} blending={THREE.AdditiveBlending} opacity={hovered ? 0.8 : 0.5} />
       </sprite>
       <group ref={spin}>
         <Suspense fallback={<ProceduralStation />}>
-          <AshModel url={STATION_URL} fit={4.2} color="#8A7F78" emissive="#120E0D" />
+          <AshModel url={STATION_URL} fit={STATION_FIT} color="#8A7F78" emissive="#120E0D" />
         </Suspense>
       </group>
-      <group position={[2.9, 0.7, 1.6]} rotation={[0, -0.7, 0.08]}>
-        <Suspense fallback={null}>
-          <AshModel url={SHIP_URL} fit={1.7} color="#A79B92" emissive="#1A1412" />
-        </Suspense>
-      </group>
-      <mesh visible={false} {...handlers}><sphereGeometry args={[3.2, 12, 12]} /></mesh>
+      <mesh visible={false} {...handlers}><sphereGeometry args={[STATION_RADIUS + 0.5, 12, 12]} /></mesh>
     </group>
   );
 }
 
-interface WorldProps {
+const rgba = (hex: string, a = 1) => {
+  const c = new THREE.Color(hex);
+  return `rgba(${Math.round(c.r * 255)},${Math.round(c.g * 255)},${Math.round(c.b * 255)},${a})`;
+};
+
+interface ShipProps {
   world: World;
-  place: WorldPlace;
+  place: ShipPlace;
   selected: boolean;
   hovered: boolean;
   dimmed: boolean;
-  turn: boolean;
   onSelect(id: string): void;
   onHover(id: string | null): void;
 }
 
-function Planet({ world, place, selected, hovered, dimmed, turn, onSelect, onHover }: WorldProps) {
-  const body = useRef<THREE.Mesh>(null);
+/** One app as a ship: the ship GLB tinted with the app colour, docked on the ring. */
+function Ship({ world, place, selected, hovered, dimmed, onSelect, onHover }: ShipProps) {
+  const bob = useRef<THREE.Group>(null);
   const { invalidate } = useThree();
-  const color = useMemo(() => new THREE.Color(world.color), [world.color]);
-  const material = useMemo(
-    () =>
-      new THREE.ShaderMaterial({
-        vertexShader: planetVertex,
-        fragmentShader: planetFragment,
-        uniforms: {
-          uColor: { value: color },
-          uDeep: { value: color.clone().multiplyScalar(0.18) },
-          uSeed: { value: (world.id.charCodeAt(0) % 17) * 1.3 },
-          uTime: { value: 0 },
-          uStyle: { value: place.style },
-          uHighlight: { value: 0 },
-        },
-      }),
-    [color, world.id, place.style],
-  );
-  const atmosphere = useMemo(
-    () =>
-      new THREE.ShaderMaterial({
-        vertexShader: planetVertex,
-        fragmentShader: atmosphereFragment,
-        uniforms: { uColor: { value: color }, uStrength: { value: 0.55 } },
-        transparent: true,
-        side: THREE.BackSide,
-        blending: THREE.AdditiveBlending,
-        depthWrite: false,
-      }),
-    [color],
-  );
-  useEffect(() => () => { material.dispose(); atmosphere.dispose(); }, [material, atmosphere]);
+  const { scene } = useGLTF(SHIP_URL);
+  const halo = useGlowTexture(rgba(world.color, 1));
+  const hl = useRef(0);
+  const fade = useRef(1);
+  const { model, mats } = useMemo(() => {
+    const tint = new THREE.Color(world.color).lerp(new THREE.Color("#ffffff"), 0.18);
+    const glow = new THREE.Color(world.color).multiplyScalar(0.22);
+    const mats: THREE.MeshStandardMaterial[] = [];
+    const clone = scene.clone(true);
+    clone.traverse((o) => {
+      const mesh = o as THREE.Mesh;
+      if (mesh.isMesh) {
+        const src = mesh.material as THREE.MeshStandardMaterial;
+        const m = new THREE.MeshStandardMaterial({ map: src.map ?? null, color: tint, metalness: 0.45, roughness: 0.5, emissive: glow, transparent: true });
+        mats.push(m);
+        mesh.material = m;
+      }
+    });
+    const box = new THREE.Box3().setFromObject(clone);
+    const size = box.getSize(new THREE.Vector3());
+    clone.position.sub(box.getCenter(new THREE.Vector3()));
+    const wrap = new THREE.Group();
+    wrap.add(clone);
+    wrap.scale.setScalar(place.size / (Math.max(size.x, size.y, size.z) || 1));
+    return { model: wrap, mats };
+  }, [scene, world.color, place.size]);
+  useEffect(() => () => mats.forEach((m) => m.dispose()), [mats]);
   useEffect(() => invalidate(), [hovered, selected, dimmed, invalidate]);
-  useFrame((_, delta) => {
-    if (turn && body.current) body.current.rotation.y += delta * 0.05;
-    const u = material.uniforms.uHighlight!;
+  const haloMat = useRef<THREE.SpriteMaterial>(null);
+  useFrame(({ clock }, delta) => {
     const target = selected ? 1 : hovered ? 0.6 : 0;
-    const next = u.value + (target - u.value) * Math.min(1, delta * 10);
-    if (Math.abs(target - next) > 0.002) invalidate();
-    u.value = Math.abs(target - next) <= 0.002 ? target : next;
-    atmosphere.uniforms.uStrength!.value = (dimmed ? 0.25 : 0.45) + u.value * 0.5;
+    const wantFade = dimmed ? 0.22 : 1;
+    const k = Math.min(1, delta * 8);
+    hl.current += (target - hl.current) * k;
+    fade.current += (wantFade - fade.current) * k;
+    if (Math.abs(target - hl.current) < 0.004) hl.current = target;
+    if (Math.abs(wantFade - fade.current) < 0.004) fade.current = wantFade;
+    for (const m of mats) {
+      m.emissiveIntensity = 1 + hl.current * 2.2;
+      m.opacity = fade.current;
+    }
+    if (haloMat.current) haloMat.current.opacity = (0.1 + hl.current * 0.45) * fade.current;
+    if (bob.current) {
+      const t = clock.elapsedTime + place.angle * 3;
+      bob.current.position.y = Math.sin(t * 0.7) * 0.14;
+      bob.current.rotation.z = Math.sin(t * 0.5) * 0.035;
+    }
+    if (hl.current !== target || fade.current !== wantFade) invalidate();
   });
   const handlers = {
     onClick: (e: ThreeEvent<MouseEvent>) => { e.stopPropagation(); onSelect(world.id); },
@@ -261,43 +268,53 @@ function Planet({ world, place, selected, hovered, dimmed, turn, onSelect, onHov
     onPointerOut: () => { onHover(null); document.body.style.cursor = ""; },
   };
   return (
-    <group position={place.position}>
-      <mesh ref={body} material={material} {...handlers}><sphereGeometry args={[place.size, 48, 48]} /></mesh>
-      <mesh material={atmosphere} scale={1.16}><sphereGeometry args={[place.size, 32, 32]} /></mesh>
-      {place.ring && (
-        <mesh rotation={[Math.PI / 2.3, 0.2, 0]}>
-          <ringGeometry args={[place.size * 1.45, place.size * 2.05, 96]} />
-          <meshBasicMaterial color={world.color} transparent opacity={0.28} side={THREE.DoubleSide} depthWrite={false} />
-        </mesh>
-      )}
-      <mesh visible={false} {...handlers}><sphereGeometry args={[Math.max(place.size * 1.6, 1.4), 12, 12]} /></mesh>
+    <group position={place.position} rotation={[0, -place.angle + Math.PI / 2, 0]}>
+      <sprite scale={[place.size * 2.0, place.size * 2.0, 1]}>
+        <spriteMaterial ref={haloMat} map={halo} transparent depthWrite={false} blending={THREE.AdditiveBlending} opacity={0.16} />
+      </sprite>
+      <group ref={bob}>
+        <primitive object={model} />
+      </group>
+      <mesh visible={false} {...handlers}><sphereGeometry args={[place.size * 0.8, 12, 12]} /></mesh>
     </group>
   );
 }
 
-/** Camera: the handover dash (far to overview), then the flight to a selected world. */
-function CameraRig({ target, reduced, intro, interactive }: { target: { id: string; place: WorldPlace | null } | null; reduced: boolean; intro: IntroState; interactive: boolean }) {
-  const { camera, controls, invalidate } = useThree() as unknown as { camera: THREE.PerspectiveCamera; controls: { target: THREE.Vector3; update(): void; addEventListener(t: string, f: () => void): void; removeEventListener(t: string, f: () => void): void; enabled: boolean } | null; invalidate(): void };
+/** A thin docking line from the station to each ship. */
+function Tether({ to, color, dimmed }: { to: [number, number, number]; color: string; dimmed: boolean }) {
+  const geometry = useMemo(() => {
+    const v = new THREE.Vector3(...to);
+    const dir = v.clone().normalize();
+    return new THREE.BufferGeometry().setFromPoints([dir.clone().multiplyScalar(STATION_RADIUS * 0.9), v.clone().sub(dir.multiplyScalar(SHIP_FIT * 0.55))]);
+  }, [to]);
+  useEffect(() => () => geometry.dispose(), [geometry]);
+  return (
+    <lineSegments geometry={geometry}>
+      <lineBasicMaterial color={color} transparent opacity={dimmed ? 0.06 : 0.32} depthWrite={false} />
+    </lineSegments>
+  );
+}
+
+/** Camera: the first approach (far to overview), then the flight to a selected ship, framed left of the details panel. */
+function CameraRig({ target, reduced, intro, interactive }: { target: { id: string; place: ShipPlace | null } | null; reduced: boolean; intro: IntroState; interactive: boolean }) {
+  const { camera, controls, invalidate, size } = useThree() as unknown as { camera: THREE.PerspectiveCamera; controls: { target: THREE.Vector3; update(): void; addEventListener(t: string, f: () => void): void; removeEventListener(t: string, f: () => void): void; enabled: boolean } | null; invalidate(): void; size: { width: number; height: number } };
   const flight = useRef<{ start: number; fromPos: THREE.Vector3; fromTarget: THREE.Vector3; toPos: THREE.Vector3; toTarget: THREE.Vector3 } | null>(null);
+  const shift = useRef(0);
   const id = target?.id ?? null;
+  const aspect = size.width / Math.max(1, size.height);
   useEffect(() => {
     if (!controls || intro.k < 1) return;
     const toPos = new THREE.Vector3();
     const toTarget = new THREE.Vector3();
     if (!target) {
       toTarget.set(0, 0, 0);
-      toPos.copy(OVERVIEW_POS);
+      toPos.copy(overviewPos(aspect));
     } else {
       const p = new THREE.Vector3(...(target.place?.position ?? [0, 0, 0]));
-      const size = target.place?.size ?? STATION_PLACE.size;
-      const outward = target.place ? p.clone().setY(0).normalize() : new THREE.Vector3(0.6, 0, 0.8);
-      const tangent = new THREE.Vector3(-outward.z, 0, outward.x);
-      const dist = size * 6.2 + 2.5;
+      const outward = target.place ? p.clone().setY(0).normalize() : new THREE.Vector3(0.35, 0, 0.94);
+      const dist = target.place ? target.place.size * 1.9 + 2.6 : STATION_FIT * 1.55 + 3;
       toTarget.copy(p);
-      toPos.copy(p).addScaledVector(outward, dist).add(new THREE.Vector3(0, dist * 0.42, 0)).addScaledVector(tangent, dist * 0.35);
-      const right = p.clone().sub(toPos).cross(UP).normalize().multiplyScalar(dist * 0.34);
-      toPos.add(right);
-      toTarget.add(right);
+      toPos.copy(p).addScaledVector(outward, dist).add(new THREE.Vector3(0, dist * 0.34, 0));
     }
     if (reduced) {
       camera.position.copy(toPos);
@@ -305,7 +322,7 @@ function CameraRig({ target, reduced, intro, interactive }: { target: { id: stri
       controls.update();
       flight.current = null;
     } else {
-      flight.current = { start: performance.now(), fromPos: camera.position.clone(), fromTarget: controls.target.clone(), toPos, toTarget };
+      flight.current = { start: 0, fromPos: camera.position.clone(), fromTarget: controls.target.clone(), toPos, toTarget };
     }
     invalidate();
     const cancel = () => { flight.current = null; };
@@ -316,8 +333,7 @@ function CameraRig({ target, reduced, intro, interactive }: { target: { id: stri
   useFrame(() => {
     if (!controls) return;
     if (intro.k < 1) {
-      const e = intro.k;
-      camera.position.lerpVectors(FAR_POS, OVERVIEW_POS, e);
+      camera.position.lerpVectors(FAR_POS, overviewPos(aspect), intro.k);
       controls.target.set(0, 0, 0);
       controls.enabled = false;
       invalidate();
@@ -327,6 +343,7 @@ function CameraRig({ target, reduced, intro, interactive }: { target: { id: stri
     controls.enabled = true;
     const f = flight.current;
     if (f) {
+      if (!f.start) f.start = performance.now();
       const e = easeOut(Math.min(1, (performance.now() - f.start) / 1100));
       camera.position.lerpVectors(f.fromPos, f.toPos, e);
       controls.target.lerpVectors(f.fromTarget, f.toTarget, e);
@@ -334,19 +351,28 @@ function CameraRig({ target, reduced, intro, interactive }: { target: { id: stri
       else invalidate();
     }
     controls.update();
+    // with a details panel open, centre the scene in the free area on its left (view offset, in pixels)
+    const panel = Math.min(360, size.width - 48) + 24;
+    const want = target ? Math.min(panel, size.width * 0.55) / 2 : 0;
+    if (Math.abs(want - shift.current) > 0.4) {
+      shift.current += (want - shift.current) * 0.2;
+      invalidate();
+    } else shift.current = want;
+    if (shift.current > 0.4) camera.setViewOffset(size.width, size.height, shift.current, 0, size.width, size.height);
+    else if (camera.view?.enabled) camera.clearViewOffset();
   });
   return null;
 }
 
 /** DOM labels (real buttons) follow their worlds. */
-function LabelProjector({ places, labels }: { places: Map<string, WorldPlace>; labels: React.RefObject<Map<string, HTMLElement>> }) {
+function LabelProjector({ places, labels }: { places: Map<string, ShipPlace>; labels: React.RefObject<Map<string, HTMLElement>> }) {
   const v = useMemo(() => new THREE.Vector3(), []);
   useFrame(({ camera, size }) => {
     labels.current?.forEach((el, id) => {
       const place = places.get(id);
       // worlds behind the centre carry their label above, so it never covers a world in front of them
       const above = !!place && place.position[2] < -1;
-      const pos = place ? [place.position[0], place.position[1] + (above ? place.size + 0.9 : -place.size - 0.9), place.position[2]] : [0, -STATION_PLACE.size - 0.4, 0];
+      const pos = place ? [place.position[0], place.position[1] + (above ? place.size * 0.5 + 0.5 : -place.size * 0.5 - 0.9), place.position[2]] : [0, -STATION_RADIUS - 0.5, 0];
       v.set(pos[0], pos[1], pos[2]).project(camera);
       const behind = v.z > 1;
       el.style.transform = `translate(${((v.x + 1) / 2) * size.width}px, ${((1 - v.y) / 2) * size.height}px) translate(-50%, ${above ? "-100%" : "0"})`;
@@ -361,7 +387,7 @@ function IdleTick({ on }: { on: boolean }) {
   const { invalidate } = useThree();
   useEffect(() => {
     if (!on) return;
-    const t = setInterval(invalidate, 66);
+    const t = setInterval(invalidate, 50);
     return () => clearInterval(t);
   }, [on, invalidate]);
   return null;
@@ -373,23 +399,20 @@ export interface UniverseProps {
   onSelect(id: string | null): void;
   intro: IntroState;
   interactive: boolean;
+  /** false while the window is out of view: the scene stops drawing. */
+  active: boolean;
   onContextLost(): void;
 }
 
-export default function Universe({ worlds, selected, onSelect, intro, interactive, onContextLost }: UniverseProps) {
-  const planets = useMemo(() => worlds.filter((w) => w.id !== "station"), [worlds]);
-  const places = useMemo(() => layoutWorlds(planets.map((w) => ({ slug: w.id }))), [planets]);
-  const placeById = useMemo(() => {
-    const m = new Map<string, WorldPlace>();
-    places.forEach((p, slug) => m.set(slug, p));
-    return m;
-  }, [places]);
+export default function Universe({ worlds, selected, onSelect, intro, interactive, active, onContextLost }: UniverseProps) {
+  const ships = useMemo(() => worlds.filter((w) => w.id !== "station"), [worlds]);
+  const placeById = useMemo(() => layoutShips(ships.map((w) => ({ slug: w.id }))), [ships]);
   const [hovered, setHovered] = useState<string | null>(null);
   const [hidden, setHidden] = useState(document.hidden);
   const labels = useRef(new Map<string, HTMLElement>());
   const narrow = window.innerWidth < 768;
   const reduced = false;
-  const outer = Math.max(...ORBITS) + 2.6;
+  const run = !hidden && active;
 
   useEffect(() => {
     const onVis = () => setHidden(document.hidden);
@@ -404,7 +427,7 @@ export default function Universe({ worlds, selected, onSelect, intro, interactiv
     <div className="universe" data-testid="universe-stage">
       <Canvas
         dpr={[1, 1.5]}
-        frameloop={hidden ? "never" : "demand"}
+        frameloop={run ? "demand" : "never"}
         camera={{ position: FAR_POS.toArray(), fov: narrow ? 55 : 42, near: 0.1, far: 500 }}
         gl={{ antialias: true, powerPreference: "high-performance", alpha: false }}
         onCreated={({ gl, invalidate }) => {
@@ -417,23 +440,31 @@ export default function Universe({ worlds, selected, onSelect, intro, interactiv
         tabIndex={-1}
       >
         <fog attach="fog" args={[BG, 45, 140]} />
-        <ambientLight intensity={0.22} color="#B9ACA4" />
-        <pointLight position={[0, 0, 0]} intensity={60} distance={0} decay={1.6} color="#FFE4D6" />
-        <directionalLight position={[12, 16, 10]} intensity={0.45} color="#FFF1E6" />
+        <ambientLight intensity={0.3} color="#B9ACA4" />
+        <pointLight position={[0, 2, 0]} intensity={90} distance={0} decay={1.5} color="#FFE4D6" />
+        <directionalLight position={[12, 16, 10]} intensity={0.7} color="#FFF1E6" />
         <Starfield count={narrow ? 2200 : 4200} />
         <Sparkles count={160} scale={[46, 3, 46]} size={2.2} speed={0} opacity={0.45} color="#E9C9C0" noise={0.6} />
-        <AsteroidBelt inner={outer - 1.6} outer={outer} />
+        <group scale={[RING_STRETCH[0], 1, RING_STRETCH[1]]}>
+          <AsteroidBelt inner={DOCK_RADIUS + 3} outer={DOCK_RADIUS + 4.6} />
+          <OrbitLine radius={DOCK_RADIUS} color="#6A5A58" opacity={0.3} />
+        </group>
         <Station turn hovered={hovered === "station"} onSelect={onSelect} onHover={setHovered} />
-        {ORBITS.map((r) => (<OrbitLine key={r} radius={r} color="#4A3F3F" opacity={0.28} />))}
-        {planets.map((w) => {
-          const place = places.get(w.id);
+        {ships.map((w) => {
+          const place = placeById.get(w.id);
           if (!place) return null;
-          return <Planet key={w.id} world={w} place={place} selected={selected === w.id} hovered={hovered === w.id} dimmed={selected !== null && selected !== w.id} turn onSelect={onSelect} onHover={setHovered} />;
+          const dimmed = selected !== null && selected !== w.id;
+          return (
+            <group key={w.id}>
+              <Tether to={place.position} color={w.color} dimmed={dimmed} />
+              <Ship world={w} place={place} selected={selected === w.id} hovered={hovered === w.id} dimmed={dimmed} onSelect={onSelect} onHover={setHovered} />
+            </group>
+          );
         })}
         <OrbitControls makeDefault enablePan={false} enableZoom={false} enableDamping dampingFactor={0.08} rotateSpeed={0.5} minPolarAngle={0.3} maxPolarAngle={1.42} />
         <CameraRig target={target} reduced={reduced} intro={intro} interactive={interactive} />
         <LabelProjector places={placeById} labels={labels} />
-        <IdleTick on={!hidden} />
+        <IdleTick on={run} />
         <EffectComposer multisampling={0}>
           <Bloom mipmapBlur luminanceThreshold={1.02} luminanceSmoothing={0.12} intensity={0.7} />
           <Vignette eskil={false} offset={0.25} darkness={0.55} />

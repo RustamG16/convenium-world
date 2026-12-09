@@ -7,7 +7,7 @@ import { scrollToTarget } from "../motion/SmoothScroll";
 import { CloseButton, EmblemTile, LinkButton, StatusChip } from "../ui";
 
 /** Details panel over the scene: the ArkhEthos destination panel (docked right, 360px, blur) in the hub's glass surface. */
-export function WorldPanel({ world, onClose, variant }: { world: World; onClose: () => void; variant: "stage" | "sheet" }) {
+export function WorldPanel({ world, onClose, variant, onNavigate }: { world: World; onClose: () => void; variant: "stage" | "sheet"; onNavigate?: (href: string) => void }) {
   const ref = useRef<HTMLElement>(null);
   useEffect(() => {
     ref.current?.focus({ preventScroll: true });
@@ -15,6 +15,7 @@ export function WorldPanel({ world, onClose, variant }: { world: World; onClose:
 
   const href = world.href;
   const external = !!href && /^https?:/.test(href);
+  const relative = !!href && /^\.\.?\//.test(href); // ./marketing/: a page of this site, opened in a new tab
   const inPage = !!href && href.startsWith("#");
 
   return (
@@ -41,11 +42,12 @@ export function WorldPanel({ world, onClose, variant }: { world: World; onClose:
           variant="primary"
           className="wp-open"
           href={href}
-          {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+          {...(external || relative ? { target: "_blank", rel: "noopener noreferrer" } : {})}
           onClick={
             inPage
               ? (e) => {
                   e.preventDefault();
+                  if (onNavigate) return onNavigate(href);
                   const el = document.querySelector(href);
                   onClose();
                   if (el) scrollToTarget(el);

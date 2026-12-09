@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { SmoothScroll } from "./motion/SmoothScroll";
 import { Reveals } from "./motion/Reveals";
 import { Journey } from "./journey/Journey";
-import { UniverseList } from "./universe/UniverseList";
+import { UniverseWindow } from "./universe/UniverseWindow";
 import { hasWebGL, useMedia, useReducedMotion } from "./hooks";
 import { usePresenter } from "./presenter";
 import { About, Academy, Agents, Brand, Connect, Contact, Ecosystem, Idea, Roadmap, Showreel, Traction } from "./sections/Sections";
@@ -23,8 +23,8 @@ export default function App() {
   return (
     <SmoothScroll>
       <main id="main">
-        <Journey onMode={onMode} use3d={use3d} />
-        {!use3d && <UniverseList />}
+        <Journey onMode={onMode} />
+        <UniverseWindow use3d={use3d} />
         <Idea />
         <Ecosystem />
         <Connect />
