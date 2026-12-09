@@ -48,3 +48,11 @@ Append concise dated entries. Preserve earlier entries; correct them with a late
 - Tests: the v1 e2e specs were deleted at the owner's request; the owner tests manually. The Playwright config is kept.
 - Captures: `workflows/build/landing-v2/capture.mjs` writes the example screenshots to `public/media/screens/`.
 - 3D: hero scene (station, three ships on orbits, sparkles) in `src/three/HeroScene.tsx`, lazy-loaded; the still image is the fallback without WebGL and under load errors. Three.js is only in the lazy chunk. Not yet checked in a real GPU browser.
+
+## 9 Dec 2026: landing v2 redesign after owner feedback ("too plain")
+
+- Decision: emblems A chosen for both: Design = pen tool, Intake = inbox. The B options and the `?emblems` page are removed.
+- Decision: the page becomes visual-led. Reference research (Squarespace, Manus, Linear, Raycast, Framer, Runway) points to big imagery, one hero object, bento grids and quiet continuous motion. Done: full-bleed hero (dusk backdrop, transparent 3D canvas, masked title lines, five system chips), branded hero ship (one atlas material remapped in the shader to noir, cotton and cherry; the Convenium mark projected onto the hull as a decal), visual bento for the systems with cover images and a cursor spotlight, a two-row media marquee, Packages with the mascot art and a vertical node flow, Examples as one browser window with tabs, Universe as a full-bleed band, outlined step numbers in How it works, word-by-word heading reveals.
+- Art generated with Higgsfield, stored in `public/media/art/gen/` (no text in any image): hero-dusk, universe-toy, mascots-trio, mascot-salon, out-posters, out-cafe, out-builder, cover-{design,marketing,media,hub,academy}, icon-{design,marketing,media,hub,academy}. Only icon-hub is used so far (Founders).
+- Universe capture redone without the site UI: `capture.mjs universe` scrolls into the 3D view and hides every DOM element except the canvas.
+- Note: the package connector "draw" uses scaleY (transform) instead of stroke-dashoffset, to keep the transform and opacity only rule.

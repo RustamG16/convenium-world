@@ -1,5 +1,6 @@
 import type { AnchorHTMLAttributes, ElementType, HTMLAttributes, ReactNode } from "react";
 import type { AppState } from "../content";
+import { SplitWords } from "./SplitWords";
 
 const cx = (...a: (string | false | undefined)[]) => a.filter(Boolean).join(" ");
 
@@ -11,13 +12,15 @@ export function Eyebrow({ children, className }: { children: ReactNode; classNam
   return <p className={cx("eyebrow", className)}>{children}</p>;
 }
 
-/** Eyebrow, heading, one muted line. */
+/** Eyebrow and heading left, one muted line right (two columns from 1100px). */
 export function SectionHead({ title, line, eyebrow, id }: { title: string; line?: string; eyebrow?: string; id: string }) {
   return (
-    <header className="sec-head" data-reveal="block">
-      {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-      <h2 id={id} className="h2">{title}</h2>
-      {line && <p className="sec-line">{line}</p>}
+    <header className="sec-head">
+      <div className="sec-head-l">
+        {eyebrow && <p className="eyebrow" data-reveal="block">{eyebrow}</p>}
+        <h2 id={id} className="h2" aria-label={title}><SplitWords text={title} /></h2>
+      </div>
+      {line && <p className="sec-line" data-reveal="block">{line}</p>}
     </header>
   );
 }

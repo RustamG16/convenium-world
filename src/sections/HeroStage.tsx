@@ -1,5 +1,4 @@
 import { Component, lazy, Suspense, useCallback, useState, type ReactNode } from "react";
-import { content } from "../content";
 import { hasWebGL, useReducedMotion } from "../hooks";
 
 const HeroScene = lazy(() => import("../three/HeroScene"));
@@ -17,24 +16,20 @@ class Boundary extends Component<{ onError: () => void; children: ReactNode }, {
   }
 }
 
-/** Hero right half: still image always; the 3D scene replaces it once loaded (no WebGL or error: the still stays). */
+/** Transparent full-bleed canvas over the backdrop image. No WebGL or an error: the backdrop alone stays. */
 export function HeroStage() {
   const reduced = useReducedMotion();
-  const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
-  const onReady = useCallback(() => setReady(true), []);
+  const onReady = useCallback(() => {}, []);
   const onError = useCallback(() => setFailed(true), []);
-  const use3d = !failed && hasWebGL();
+  if (failed || !hasWebGL()) return null;
   return (
-    <div className="hero-stage glass" data-hero="stage">
-      <img className="hero-still" src={content.hero.still} alt="" style={{ opacity: ready ? 0 : 1, transition: "opacity 600ms var(--ease-out)" }} />
-      {use3d && (
-        <Boundary onError={onError}>
-          <Suspense fallback={null}>
-            <HeroScene reduced={reduced} onReady={onReady} />
-          </Suspense>
-        </Boundary>
-      )}
+    <div className="hero-stage" data-hero="stage" aria-hidden="true">
+      <Boundary onError={onError}>
+        <Suspense fallback={null}>
+          <HeroScene reduced={reduced} onReady={onReady} />
+        </Suspense>
+      </Boundary>
     </div>
   );
 }

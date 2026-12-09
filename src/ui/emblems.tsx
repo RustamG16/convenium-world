@@ -1,4 +1,4 @@
-import { Aperture, GraduationCap, Inbox, LayoutTemplate, Megaphone, PenTool, RadioTower, ScanLine, Sprout, type LucideIcon } from "lucide-react";
+import { Aperture, GraduationCap, Inbox, Megaphone, PenTool, RadioTower, Sprout, type LucideIcon } from "lucide-react";
 
 const ICONS: Record<string, LucideIcon> = {
   megaphone: Megaphone,
@@ -7,9 +7,7 @@ const ICONS: Record<string, LucideIcon> = {
   sprout: Sprout,
   cap: GraduationCap,
   design: PenTool,
-  designB: LayoutTemplate,
   intake: Inbox,
-  intakeB: ScanLine,
 };
 
 /** Dark foreground on light tile colours, white on dark ones (hub onColor). */
@@ -21,10 +19,10 @@ function onColor(hex: string): string {
 }
 
 /** Emblem tile: the app colour as the fill, a lucide line icon at half size. */
-export function EmblemTile({ name, color, size = 40 }: { name: string; color: string; size?: 40 | 56 }) {
+export function EmblemTile({ name, color, size = 40 }: { name: string; color: string; size?: number }) {
   const Icon = ICONS[name] ?? Sprout;
   return (
-    <span className="emblem-tile" style={{ background: color, color: onColor(color), width: size, height: size }} aria-hidden="true">
+    <span className="emblem-tile" style={{ background: color, color: onColor(color), width: size, height: size, borderRadius: size < 32 ? 8 : 12 }} aria-hidden="true">
       <Icon size={size / 2} strokeWidth={1.75} />
     </span>
   );

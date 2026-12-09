@@ -15,6 +15,7 @@ export function Founders() {
             </div>
           ))}
         </div>
+        <img className="icon-accent" src={content.founderIcon} alt="" width={96} height={96} loading="lazy" decoding="async" />
         <LinkButton variant="primary" href={f.contact.href} {...extProps(f.contact.href)}>{f.contact.label}</LinkButton>
       </div>
     </section>

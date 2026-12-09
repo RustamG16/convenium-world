@@ -7,7 +7,7 @@ const ICONS = { chat: MessagesSquare, inbox: Inbox, check: CircleCheck, hammer: 
 export function HowItWorks() {
   const h = content.how;
   return (
-    <section id="how" className="sec" aria-labelledby="h-how">
+    <section id="how" className="sec dotted" aria-labelledby="h-how">
       <SectionHead id="h-how" eyebrow={h.eyebrow} title={h.title} />
       <div className="rail" aria-hidden="true" />
       <ol className="how" style={{ margin: 0, padding: 0, listStyle: "none" }}>
@@ -15,6 +15,7 @@ export function HowItWorks() {
           const Icon = ICONS[s.icon];
           return (
             <li key={s.name} className="step panel" data-reveal="block">
+              <span className="step-n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
               <span className="step-ic"><Icon size={20} strokeWidth={1.75} aria-hidden="true" /></span>
               <h3>{s.name}</h3>
               <p>{s.text}</p>

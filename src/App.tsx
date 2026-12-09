@@ -2,7 +2,7 @@ import { content } from "./content";
 import { SmoothScroll } from "./motion/SmoothScroll";
 import { Reveals } from "./motion/Reveals";
 import { HeroMotion } from "./motion/HeroMotion";
-import { LinkButton, extProps } from "./ui";
+import { LinkButton, LogoMark, extProps } from "./ui";
 import { Hero } from "./sections/Hero";
 import { Systems } from "./sections/Systems";
 import { Packages } from "./sections/Packages";
@@ -13,12 +13,12 @@ import { HowItWorks } from "./sections/HowItWorks";
 import { UniverseWindow } from "./sections/UniverseWindow";
 import { Why } from "./sections/Why";
 import { Founders } from "./sections/Founders";
-import { Emblems } from "./sections/Emblems";
+import { Marquee } from "./sections/Marquee";
+import { Interactions } from "./motion/Interactions";
 
-const Wordmark = () => <a href="#top" className="wordmark">{content.footer.wordmark}<i>.</i></a>;
+const Wordmark = () => <a href="#top" className="wordmark"><LogoMark size={20} />{content.footer.wordmark}<i>.</i></a>;
 
 export default function App() {
-  if (new URLSearchParams(location.search).has("emblems")) return <><div className="page-bg" /><Emblems /></>;
   const n = content.nav;
   return (
     <SmoothScroll>
@@ -36,6 +36,7 @@ export default function App() {
         <Hero />
         <Systems />
         <Packages />
+        <Marquee />
         <Examples />
         <Ecosystem />
         <AiContent />
@@ -47,6 +48,7 @@ export default function App() {
       <footer className="footer"><Wordmark /><span>{content.footer.text}</span></footer>
       <HeroMotion />
       <Reveals />
+      <Interactions />
     </SmoothScroll>
   );
 }

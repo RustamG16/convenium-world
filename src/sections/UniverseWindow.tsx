@@ -1,29 +1,25 @@
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { content } from "../content";
-import { LinkButton, SectionHead } from "../ui";
+import { LinkButton, SplitWords } from "../ui";
 
+/** Full-bleed band: the capture with a slow ken-burns, glass panel bottom-left. */
 export function UniverseWindow() {
   const u = content.universe;
-  const bar = (
-    <div className="shot-bar" aria-hidden="true">
-      <span className="dots"><i /><i /><i /></span>
-      <span className="url">{u.host}</span>
-      <ArrowUpRight size={16} strokeWidth={1.75} />
-    </div>
-  );
   return (
-    <section id="universe" className="sec" aria-labelledby="h-universe">
-      <SectionHead id="h-universe" eyebrow={u.eyebrow} title={u.title} line={u.line} />
-      <div data-reveal="block">
+    <section id="universe" className="uni-band" aria-labelledby="h-universe">
+      <div className="uni-media" aria-hidden="true">
         {u.universeEmbedUrl ? (
-          <div className="uni glass">{bar}<iframe src={u.universeEmbedUrl} title={u.title} loading="lazy" /></div>
+          <iframe src={u.universeEmbedUrl} title={u.title} loading="lazy" />
         ) : (
-          <a className="uni glass" href={u.href} target="_blank" rel="noreferrer noopener" aria-label={u.action}>
-            {bar}
-            <div className="shot-img"><img src={u.image} alt="" loading="lazy" decoding="async" /></div>
-          </a>
+          <img src={u.image} alt="" width={2880} height={1800} loading="lazy" decoding="async" />
         )}
-        <div className="uni-action">
+      </div>
+      <div className="uni-shade" aria-hidden="true" />
+      <div className="uni-in">
+        <div className="uni-panel glass" data-reveal="block">
+          <p className="eyebrow">{u.eyebrow}</p>
+          <h2 id="h-universe" className="h2" aria-label={u.title}><SplitWords text={u.title} /></h2>
+          <p className="sec-line">{u.line}</p>
           <LinkButton variant="primary" href={u.href} target="_blank" rel="noreferrer noopener">{u.action}<ArrowRight size={16} strokeWidth={1.75} aria-hidden="true" /></LinkButton>
         </div>
       </div>
