@@ -106,6 +106,7 @@ test.describe("journey and universe", () => {
     await expect(tab.getByText("Demo: sample data").first()).toBeVisible({ timeout: 30_000 });
     await expect(tab.locator("canvas").first()).toBeVisible({ timeout: 30_000 });
     await tab.waitForTimeout(1500);
+    await tab.close();
     expect(foreign).toEqual([]);
   });
 
@@ -149,26 +150,28 @@ test.describe("page", () => {
     await toMap(page);
     await page.evaluate(() => document.getElementById("universe-window")!.scrollIntoView());
     await page.waitForTimeout(400);
-    await page.evaluate(() => window.scrollBy(0, 60));
-    await page.waitForTimeout(300);
+    // bring the bar into view first (a real visitor clicks a visible button), then note where the page stands
+    await page.getByRole("button", { name: content.universeWindow.expand }).scrollIntoViewIfNeeded();
+    await page.waitForTimeout(400);
     const y = await page.evaluate(() => scrollY);
     await page.getByRole("button", { name: content.universeWindow.expand }).click();
     const frame = page.locator(".uw-frame");
-    await expect(frame).toHaveAttribute("data-expanded", "");
+    await expect(frame).toHaveAttribute("data-expanded");
     const box = await frame.boundingBox();
     expect(box!.width).toBeGreaterThanOrEqual(1270);
     expect(box!.height).toBeGreaterThanOrEqual(710);
     await page.locator('[data-world="design"]').click();
     await expect(page.getByRole("complementary", { name: "Design details" })).toBeVisible();
-    await page.getByRole("button", { name: content.universeWindow.close, exact: true }).first().click();
-    await expect(frame).not.toHaveAttribute("data-expanded", "");
+    await page.locator(".uw-bar").getByRole("button", { name: content.universeWindow.close }).click();
+    await expect(frame).not.toHaveAttribute("data-expanded");
     await expect.poll(() => page.evaluate(() => scrollY), { timeout: 5_000 }).toBeGreaterThan(y - 4);
     expect(Math.abs((await page.evaluate(() => scrollY)) - y)).toBeLessThanOrEqual(4);
     // Escape does the same (first Escape closes the panel, the next the window)
     await page.getByRole("button", { name: content.universeWindow.expand }).click();
-    await expect(frame).toHaveAttribute("data-expanded", "");
-    await page.keyboard.press("Escape");
-    await expect(frame).not.toHaveAttribute("data-expanded", "", { timeout: 5_000 });
+    await expect(frame).toHaveAttribute("data-expanded");
+    await page.keyboard.press("Escape"); // closes the open panel
+    await page.keyboard.press("Escape"); // closes the window
+    await expect(frame).not.toHaveAttribute("data-expanded", { timeout: 5_000 });
     expect(Math.abs((await page.evaluate(() => scrollY)) - y)).toBeLessThanOrEqual(4);
   });
 
@@ -199,7 +202,7 @@ test.describe("page", () => {
     await page.goto("/");
     const row = page.locator("#ecosystem-hub");
     await row.scrollIntoViewIfNeeded();
-    const more = row.getByRole("button", { name: /More/ });
+    const more = row.locator("button.more-btn");
     await more.focus();
     await page.keyboard.press("Enter");
     await expect(more).toHaveAttribute("aria-expanded", "true");
@@ -261,7 +264,7 @@ test.describe("page", () => {
     await page.keyboard.press("ArrowDown");
     await expect.poll(() => page.evaluate(() => scrollY), { timeout: 10_000 }).toBeGreaterThan(first + 100);
     // through the last beat into the map
-    for (let i = 0; i < 3; i++) {
+    for (let i = 0; i < 2; i++) {
       await page.keyboard.press("ArrowDown");
       await page.waitForTimeout(1800);
     }

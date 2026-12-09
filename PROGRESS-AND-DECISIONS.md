@@ -30,3 +30,13 @@ Append concise dated entries. Preserve earlier entries; correct them with a late
 - Polish: dark scrim behind the title cards (strongest while a card shows); universe worlds re-slotted, labels of back-half worlds flip above, camera closer on wide screens (no overlaps at 1280 and 1920); connect diagram larger (min 420 px, bigger labels); unused media deleted (dist 58 MB to 39 MB), `workflows/media/data/assets.md` rewritten.
 - Presenter keys now step from where the previous press is heading, so a quick double press skips ahead.
 - Suite C written in `e2e/` (`npm run e2e`, desktop Chromium with software WebGL plus a 390x844 project): 14 tests pass.
+
+## 2026-12-09 — Page becomes the WKO and investor presentation
+
+- Decision: the page is now a full presentation for the WKO and for investors. Every typed block of `src/content.ts` is a section with its own id, in this order: journey film, summary, universe window, problem, market, how it works, ecosystem, connect, agents, business model, go to market, why us, showreel, brand, academy, roadmap, risks, company, about, ask, FAQ, contact. The older `idea` block is not rendered (summary and problem say the same with more evidence); `traction` stays hidden until confirmed.
+- Decision: the universe becomes a window, not the full page. After the film (now film only) the page goes on; the universe window is a framed 16:9 panel with the live scene, Expand (Fullscreen API with a fixed-position fallback; Escape or Close returns to the same scroll position) and "Open on convenium.at". In the window every app is a ship (the ship GLB tinted with the app colour) docked around a larger central station; labels, details panel, hrefs, keyboard and the 2D list fallback are kept. With a panel open the camera frames the selected ship in the free area on its left.
+- Decision: the real convenium.at universe will be embedded once the website allows framing: set `content.universeWindow.embedUrl`; the window then shows the iframe (same Expand behaviour). It is empty today.
+- Decision: the Marketing demo (built, read-only, sample data) is copied unchanged into `public/marketing/` and opens from the Marketing ship at `./marketing/` in a new tab.
+- Added: sticky section index (dots on the right, hidden on phones), ecosystem "More" disclosure per app, FAQ as button plus region, risks as risk and answer rows, steps as numbered rows. Fixed: ecosystem screenshots align to the top of their row; ships no longer crowd on the left when a panel is open.
+- Tools: `workflows/build/tools/shots.mjs` takes the presentation screenshots into `workflows/build/data/presentation-shots/`.
+- Open: only one ship model exists (`ship-a.glb`); all ships share it and differ by colour.

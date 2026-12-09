@@ -43,7 +43,7 @@ test("390 px: every section renders and there is no sideways scroll", async ({ p
       })
       .map((e) => String(e.getAttribute("class") || e.tagName))
       .slice(0, 8);
-    return { sw: document.documentElement.scrollWidth, bw: document.body.scrollWidth, over, iw: innerWidth };
+    return { sw: document.documentElement.scrollWidth, bw: document.body.scrollWidth, over, iw: document.documentElement.clientWidth };
   });
   expect(res.sw).toBeLessThanOrEqual(res.iw);
   expect(res.bw).toBeLessThanOrEqual(res.iw);

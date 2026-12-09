@@ -393,8 +393,8 @@ export const content: Content = {
       line: "The design system behind every build.",
       panel:
         "A gated design workflow with its own agents and skills. In our universe it leads to the Shipyard, where the ships are made. Our public website, convenium.at, shows what it produces.",
-      href: "https://convenium.at",
-      action: "Open convenium.at",
+      href: "https://rustamg16.github.io/convenium-shipyard/",
+      action: "Open the Shipyard",
       screenshot: ["media/systems/design/poster.jpg"],
     },
     {
@@ -693,8 +693,8 @@ export const content: Content = {
         ],
         state: "Runs on your computer",
         screenshot: ["media/systems/design/poster.jpg"],
-        href: "https://convenium.at",
-        action: "Open convenium.at",
+        href: "https://rustamg16.github.io/convenium-shipyard/",
+        action: "Open the Shipyard",
         detail: {
           what:
             "Design is the engine behind every site we build. It runs from Brand DNA to a brief, one direction, a design system with real numbers, the build, an independent review and the handover, with a gate where people approve at each stage.",
